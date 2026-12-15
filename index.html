@@ -6,283 +6,554 @@
 <title>RMD Calculator — Required Minimum Distributions (SECURE 2.0 &amp; 2024 Final Regulations)</title>
 <meta name="description" content="Free RMD calculator for active, terminated and deceased retirement plan participants. Built to the SECURE 2.0 applicable ages and the July 2024 final regulations, including the post-RBD 10-year rule. Runs entirely in your browser.">
 <meta name="robots" content="index,follow">
-<link rel="canonical" href="https://yourrmd.com/">
+<link rel="canonical" href="https://sxcs1991.github.io/RMD-Calculator-Site-SECURE-2.0-Compliant/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RMD Calculator">
-<meta property="og:url" content="https://yourrmd.com/">
+<meta property="og:url" content="https://sxcs1991.github.io/RMD-Calculator-Site-SECURE-2.0-Compliant/">
 <meta property="og:title" content="RMD Calculator — Required Minimum Distributions">
 <meta property="og:description" content="Calculate RMDs for active, terminated and deceased participants under SECURE 2.0 and the 2024 final regulations. Nothing you enter leaves your browser.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0F2E52">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2323185F'/%3E%3Ctext x='32' y='40' font-family='Helvetica,Arial,sans-serif' font-size='22' font-weight='800' letter-spacing='-1' fill='%23FFFFFF' text-anchor='middle'%3ERMD%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" id="metaThemeColor" content="#F8FAFD">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F2E52'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='30' font-weight='700' fill='%23FFFFFF' text-anchor='middle'%3ER%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"RMD Calculator","url":"https://yourrmd.com/",
+{"@context":"https://schema.org","@type":"WebApplication","name":"RMD Calculator","url":"https://sxcs1991.github.io/RMD-Calculator-Site-SECURE-2.0-Compliant/",
 "applicationCategory":"FinanceApplication","operatingSystem":"Any modern browser",
 "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
 "description":"Required Minimum Distribution calculator for active, terminated and deceased retirement plan participants, built to SECURE 2.0 and the July 2024 final regulations under IRC 401(a)(9)."}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
-  /* ============================================================
-     RMD Calculator — modernized stylesheet (v2)
-     Same markup, IDs and calculation engine as v1; only the look changed.
-     ============================================================ */
-  :root{
-    --navy:#0F2E52; --navy-2:#173E6B; --accent:#2563C9; --accent-soft:#EAF1FC; --accent-line:#C9DBF6;
-    --ink:#111827; --ink-2:#374151; --muted:#6B7280; --faint:#9CA3AF;
-    --page:#F5F6F8; --surface:#FFFFFF; --sunk:#F7F8FA; --line:#E5E7EB; --line-2:#D1D5DB;
-    --warn:#B45309; --warn-ink:#78350F; --warn-soft:#FFF8EB; --warn-line:#F6D58A;
-    --ok:#047857; --bad:#DC2626;
-    --r-sm:8px; --r:12px; --r-lg:16px;
-    --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.04);
-    --shadow-lg:0 10px 30px -12px rgba(15,46,82,.18);
-    --sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
-    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
-  }
-  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);background:var(--page);color:var(--ink);line-height:1.6;min-height:100vh;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
-
-  /* ---------- header ---------- */
-  .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.6) blur(12px);-webkit-backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid var(--line);color:var(--navy)}
-  .header-inner{max-width:1008px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:12px}
-  .brand-logo{height:32px;width:auto;flex:none;display:block}
-  .brand-mark{height:34px;padding:0 9px;border-radius:9px;background:linear-gradient(135deg,var(--navy-2),var(--navy));color:#fff;display:inline-grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.5px;flex:none;box-shadow:inset 0 -2px 0 var(--accent)}
-  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  .header h1{font-family:var(--sans);font-size:19px;font-weight:600;letter-spacing:-.2px;color:var(--navy)}
-  .header .badge{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line);font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
-  .header .privacy{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}
-  .header .privacy::before{content:"";width:8px;height:8px;border-radius:50%;background:#10B981;box-shadow:0 0 0 3px rgba(16,185,129,.18)}
-
-  /* ---------- intro ---------- */
-  .subhead-row{max-width:1008px;margin:40px auto 24px;padding:0 24px;display:block}
-  .intro-title{font-family:var(--serif);font-size:clamp(28px,4vw,38px);line-height:1.15;font-weight:600;letter-spacing:-.6px;color:var(--navy);max-width:30ch;margin-bottom:12px}
-  .subhead{font-size:16px;color:var(--muted);margin:0;padding:0}
-
-  /* ---------- layout ---------- */
-  .page-wrap{display:flex;justify-content:center;max-width:1008px;margin:0 auto;padding:0 24px}
-  .container{max-width:960px;flex:1;min-width:0;margin:0 auto 64px;padding:0}
-
-  /* ---------- tabs: segmented control ---------- */
-  .tabs{display:flex;gap:4px;padding:4px;margin-bottom:20px;background:#E9ECF1;border-radius:var(--r);border:none;flex-wrap:wrap}
-  .tab-btn{flex:1 1 auto;padding:10px 18px;font-size:14px;font-weight:600;font-family:inherit;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:9px;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
-  .tab-btn:hover{color:var(--navy)}
-  .tab-btn.active,.tab-btn[aria-selected="true"]{background:var(--surface);color:var(--navy);box-shadow:0 1px 3px rgba(16,24,40,.12)}
-  .tab-content{display:none}
-  .tab-content.active{display:block;animation:fadeUp .2s ease-out}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-
-  /* ---------- cards ---------- */
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:28px 32px;margin-bottom:16px}
-  .card h2{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.2px;color:var(--navy);margin-bottom:18px;padding:0;border:none}
-  .card h2 .hint{font-family:var(--sans)}
-
-  /* ---------- forms ---------- */
-  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
-  .form-grid.three{grid-template-columns:1fr 1fr 1fr}
-  .field{display:flex;flex-direction:column;gap:6px}
-  .field label{font-size:14px;font-weight:600;color:var(--ink-2)}
-  .field label .hint,.hint{font-weight:400;color:var(--faint);font-size:12px}
-  .field input,.field select{height:44px;padding:0 14px;border:1px solid var(--line-2);border-radius:10px;font-size:15px;color:var(--ink);background:var(--surface);transition:border-color .15s,box-shadow .15s;outline:none;font-family:inherit;width:100%}
-  .field input:hover,.field select:hover{border-color:#9CA3AF}
-  .field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,201,.14)}
-  .field input:disabled,.field input[readonly]{background:var(--sunk);color:var(--ink-2);border-style:dashed;cursor:default;font-weight:600}
-  .field input::placeholder,.data-table input::placeholder{color:#B0B6C0}
-  .field-select{position:relative}
-  .field-select select{appearance:none;-webkit-appearance:none;padding-right:38px;cursor:pointer;width:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%236B7280' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
-  .field-select::after{content:none}
-  .checkbox-row{display:flex;align-items:center;gap:10px;margin-top:4px}
-  .checkbox-row input[type=checkbox],.data-table input[type=checkbox]{width:18px;height:18px;cursor:pointer;accent-color:var(--accent)}
-  .checkbox-row label{font-size:14px;color:var(--ink-2);cursor:pointer;font-weight:500}
-  optgroup{font-style:normal;font-weight:700;color:var(--navy)}
-  .dateint{font-variant-numeric:tabular-nums;letter-spacing:.3px}
-  .bad-date{border-color:var(--bad)!important;background:#FEF2F2!important}
-
-  /* ---------- notes & badges ---------- */
-  .info-box{background:var(--accent-soft);border:1px solid var(--accent-line);border-left:4px solid var(--accent);padding:14px 18px;border-radius:10px;font-size:14px;color:var(--ink-2);margin-bottom:18px;line-height:1.65}
-  .warn-box{background:var(--warn-soft);border:1px solid var(--warn-line);border-left:4px solid var(--warn);padding:12px 16px;border-radius:10px;font-size:14px;color:var(--warn-ink);margin:4px 0 16px;line-height:1.65}
-  .warn-box div+div{margin-top:8px;padding-top:8px;border-top:1px solid var(--warn-line)}
-  .rbd-badge{display:inline-flex;align-items:center;gap:6px;background:var(--accent-soft);border:1px solid var(--accent-line);padding:8px 14px;border-radius:999px;font-size:14px;color:var(--navy);margin:18px 0 14px}
-  .rbd-badge strong{font-weight:700}
-  .table-note{margin-top:14px;padding:10px 14px;background:var(--sunk);border:1px solid var(--line);border-radius:10px;font-size:14px;color:var(--muted)}
-  .table-note strong{color:var(--navy)}
-
-  /* ---------- buttons ---------- */
-  .btn-row{display:flex;gap:10px;margin-top:16px;align-items:center;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 22px;border:1px solid transparent;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer;transition:background .15s,box-shadow .15s,transform .1s,border-color .15s;font-family:inherit;text-decoration:none}
-  .btn:active{transform:translateY(1px)}
-  .btn-primary{background:var(--navy);color:#fff;box-shadow:0 1px 2px rgba(15,46,82,.3),inset 0 1px 0 rgba(255,255,255,.08)}
-  .btn-primary:hover{background:var(--navy-2);box-shadow:var(--shadow-lg)}
-  .btn-secondary{background:var(--surface);color:var(--ink-2);border-color:var(--line-2)}
-  .btn-secondary:hover{background:var(--sunk);border-color:#9CA3AF}
-  .btn-sm{min-height:36px;padding:0 14px;font-size:14px}
-  .btn-danger-sm{width:30px;height:30px;padding:0;font-size:14px;line-height:1;background:transparent;color:var(--faint);border:1px solid transparent;border-radius:8px;cursor:pointer;font-family:inherit;transition:all .15s}
-  .btn-danger-sm:hover{background:#FEF2F2;color:var(--bad);border-color:#FECACA}
-  .calc-btn-wrap{display:flex;justify-content:center;gap:12px;margin:8px 0 24px}
-  .calc-btn-wrap .btn{min-height:50px;padding:0 40px;font-size:16px}
-  .calc-btn-wrap .btn-secondary{margin-left:0!important}
-
-  /* ---------- input tables ---------- */
-  .data-table-wrap{overflow-x:auto;margin-top:12px;border:1px solid var(--line);border-radius:var(--r)}
-  .data-table{width:100%;border-collapse:collapse;font-size:14px}
-  .data-table th{background:var(--sunk);color:var(--muted);font-weight:600;font-size:12px;padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-  .data-table td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-  .data-table tbody tr:last-child td{border-bottom:none}
-  .data-table tbody tr:hover td{background:#FAFBFC}
-  .data-table input,.data-table select{width:100%;height:38px;padding:0 10px;border:1px solid var(--line-2);border-radius:8px;font-size:14px;outline:none;font-family:inherit;background:var(--surface);font-variant-numeric:tabular-nums}
-  .data-table input[type=checkbox]{width:18px;height:18px}
-  .data-table input:focus,.data-table select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,201,.14)}
-  .data-table .num-input{max-width:90px;text-align:right}
-  .data-table .year-input{max-width:96px}
-  .data-table .actions-col{text-align:center;min-width:50px}
-  .data-table .sum-row td{border-top:1px solid var(--line);background:var(--sunk);font-weight:600;font-size:14px;padding:10px 12px}
-  .data-table .sum-row .ok{color:var(--ok)}
-  .data-table .sum-row .bad{color:var(--bad)}
-  #dcBenRows select{min-width:180px}
-  #dcBenRows .dateint{min-width:118px}
-
-  /* ---------- results ---------- */
-  .results-card{border:1px solid var(--accent-line);border-radius:var(--r-lg);padding:0;overflow:hidden;box-shadow:var(--shadow-lg);animation:fadeUp .25s ease-out}
-  .results-header{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:18px 28px;font-family:var(--serif);font-size:20px;font-weight:600;letter-spacing:-.1px}
-  .results-body{padding:24px 28px}
-  .results-body > .btn{margin-right:8px}
-  .yr-group{margin-bottom:10px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
-  .yr-hdr{display:flex;align-items:center;gap:16px;padding:14px 18px;background:var(--surface);cursor:pointer;border-bottom:1px solid var(--line);user-select:none;transition:background .12s}
-  .yr-hdr:hover{background:var(--sunk)}
-  .yr-hdr .tog{width:22px;height:22px;display:grid;place-items:center;font-size:12px;color:var(--muted);background:var(--sunk);border-radius:6px;transition:transform .2s}
-  .yr-hdr .tog.open{transform:rotate(90deg)}
-  .yr-hdr .yl{font-weight:700;color:var(--navy);min-width:60px;font-variant-numeric:tabular-nums}
-  .yr-hdr .yi{color:var(--muted);font-size:14px}
-  .yr-hdr .yr{font-weight:700;color:var(--navy);font-size:17px;margin-left:auto;font-variant-numeric:tabular-nums}
-  .yr-det{padding:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .yr-det.collapsed{display:none}
-  .dtbl{width:100%;border-collapse:collapse;font-size:14px}
-  .dtbl th{background:var(--sunk);color:var(--muted);font-weight:600;font-size:12px;padding:9px 18px;text-align:right;border-bottom:1px solid var(--line)}
-  .dtbl th:first-child{text-align:left}
-  .dtbl td{padding:9px 18px;text-align:right;border-bottom:1px solid #F0F1F4;font-variant-numeric:tabular-nums;vertical-align:top}
-  .dtbl td:first-child{text-align:left;color:var(--navy);font-weight:500}
-  .dtbl tr:last-child td{border-bottom:none}
-  .sum-line{margin:16px 0 14px;font-size:15px;color:var(--ink-2);padding:14px 18px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r)}
-  .rnote{margin-top:16px;font-size:13px;color:var(--muted);line-height:1.6;padding:12px 16px;background:var(--sunk);border-radius:10px;border:1px solid var(--line)}
-  .hidden{display:none!important}
-
-  /* ---------- rules tab ---------- */
-  .rules-hero{background:radial-gradient(120% 140% at 0% 0%,#1F4C82 0%,var(--navy) 55%,#0A2340 100%)!important;border:none!important;color:#fff;padding:36px 36px!important}
-  .rules-hero h2{color:#fff!important;font-size:28px!important}
-  .rule-card h3{font-size:16px;color:var(--navy);margin:24px 0 8px;font-weight:700}
-  .rule-card h3:first-of-type{margin-top:0}
-  .rule-card p{font-size:15px;color:var(--ink-2);line-height:1.75;margin-bottom:10px}
-  .rule-card ul{margin:0 0 12px 20px;font-size:15px;color:var(--ink-2);line-height:1.75}
-  .rule-card li{margin-bottom:5px}
-  .rule-card h2{margin:28px 0 12px}
-  .rule-card h2:first-child{margin-top:0}
-  .callout{border:1px solid var(--accent-line);border-left:4px solid var(--accent);background:var(--accent-soft);padding:14px 18px;border-radius:10px;margin:14px 0;font-size:15px;line-height:1.7}
-  .callout.warn{border-color:var(--warn-line);border-left-color:var(--warn);background:var(--warn-soft);color:var(--warn-ink)}
-  .ref-table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-  .ref-table th{background:var(--sunk);padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);font-weight:600;font-size:12px;color:var(--muted)}
-  .ref-table td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-  .ref-table tr:last-child td{border-bottom:none}
-  .guide-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-  .guide{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);transition:border-color .15s,box-shadow .15s}
-  .guide[open]{border-color:var(--accent-line);box-shadow:var(--shadow-lg)}
-  .guide summary{position:relative;cursor:pointer;padding:16px 52px 16px 20px;font-size:16px;font-weight:600;color:var(--navy);list-style:none;display:flex;flex-direction:column;gap:4px;border-radius:var(--r)}
-  .guide summary::-webkit-details-marker{display:none}
-  .guide summary::after{content:"+";position:absolute;right:16px;top:14px;width:26px;height:26px;display:grid;place-items:center;font-size:18px;color:var(--accent);background:var(--accent-soft);border-radius:8px}
-  .guide[open] summary::after{content:"\2212"}
-  .guide summary:hover{background:var(--sunk)}
-  .guide-tag{font-size:12px;font-weight:600;color:var(--accent)}
-  .guide-body{padding:6px 20px 18px;border-top:1px solid var(--line)}
-  .guide-body .lead{font-size:16px!important;color:var(--navy)!important;font-weight:500;margin-top:14px}
-  .guide-body h3{margin-top:20px!important}
-
-  /* ---------- disclaimer ---------- */
-  .disclaimer-card{background:var(--warn-soft)!important;border:1px solid var(--warn-line)!important;margin-top:28px}
-  .disclaimer-card h2{color:var(--warn)!important;font-size:18px!important}
-
-  /* ---------- footer ---------- */
-  .site-footer{background:var(--navy);color:#C7D5E5;margin-top:48px;padding:40px 24px 28px;font-size:14px;line-height:1.8}
-  .site-footer .inner{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between}
-  .site-footer strong{color:#fff;display:inline-block;margin-bottom:4px}
-  .site-footer a{color:#A9CBF2;text-decoration:none}
-  .site-footer a:hover{color:#fff;text-decoration:underline}
-
-  /* ---------- accessibility ---------- */
-  .skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 8px 0}
-  .skip:focus{left:0}
-  a{color:var(--accent)}
-  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-
-  /* ---------- embed mode: ?embed=1 ---------- */
-  html.is-embed body{background:transparent}
-  html.is-embed .header,html.is-embed .subhead-row,html.is-embed .site-footer,html.is-embed .skip{display:none!important}
-  html.is-embed .page-wrap{padding:0 12px}
-  html.is-embed .container{margin:12px auto 24px}
-
-  /* ---------- guide pages (shared) ---------- */
-  .crumb{font-size:13px;color:var(--muted);margin:0 0 14px;padding:0 2px}
-  .crumb a{color:var(--accent);text-decoration:none}
-  .crumb a:hover{text-decoration:underline}
-  .rule-card h1{font-family:var(--serif);font-size:30px;line-height:1.2;color:var(--navy);margin:0 0 16px;letter-spacing:-.4px;font-weight:600}
-  .rule-card .lead{font-size:18px;line-height:1.6;color:var(--ink);margin-bottom:18px}
-  .cta-box{margin-top:28px;padding:20px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r)}
-  .cta-box p{font-size:15px;color:var(--ink-2);margin:0 0 14px;line-height:1.65}
-  ul.related{list-style:none;margin:0;padding:0}
-  ul.related li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
-  ul.related li:last-child{border-bottom:none}
-  ul.related a{color:var(--accent);text-decoration:none}
-  .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-  .guide-grid a{display:block;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);text-decoration:none;color:var(--navy);font-size:15px;font-weight:600;line-height:1.45}
-  .guide-grid a:hover{border-color:var(--accent-line);background:var(--accent-soft)}
-  .guide-grid a span{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
-
-  /* ---------- responsive ---------- */
-  html,body{max-width:100%;overflow-x:hidden}
-  @media(max-width:700px){
-    .header-inner{padding:12px 16px}
-    .header .privacy{display:none}
-    .subhead-row{margin:28px auto 18px;padding:0 16px}
-    .page-wrap{padding:0 12px}
-    .form-grid,.form-grid.three{grid-template-columns:1fr}
-    .card{padding:20px 16px;border-radius:var(--r)}
-    .card h2{font-size:19px}
-    .tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-    .tabs::-webkit-scrollbar{display:none}
-    .tab-btn{flex:0 0 auto;padding:9px 14px;font-size:14px}
-    .yr-hdr{flex-wrap:wrap;gap:6px 12px;padding:12px}
-    .yr-hdr .yi{font-size:13px;order:3;width:100%}
-    .yr-hdr .yr{font-size:16px}
-    .dtbl{min-width:400px;font-size:13px}
-    .dtbl th,.dtbl td{padding:7px 10px}
-    .data-table th,.data-table td{padding:7px 8px}
-    .data-table .num-input{max-width:70px}
-    .data-table .year-input{max-width:80px}
-    .calc-btn-wrap .btn{min-height:48px;padding:0 26px;flex:1}
-    .results-header{padding:14px 16px;font-size:18px}
-    .results-body{padding:16px 12px}
-    .rules-hero{padding:24px 20px!important}
-    .rules-hero h2{font-size:23px!important}
-    /* 16px minimum stops iOS zooming the page when a field is focused */
-    .field input,.field select,.data-table input,.data-table select,.dateint,input[type=number],input[type=text],select{font-size:16px}
-  }
-  @media(max-width:480px){
-    .header h1{font-size:16px}
-    .header .badge{font-size:11px;padding:2px 8px}
-    .card{padding:16px 12px}
+  :root {
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --gemini-grad: linear-gradient(135deg, #4285F4 0%, #9B72CB 55%, #D96570 100%);
+    --bg: #F8FAFD;
+    --surface: #FFFFFF;
+    --surface-2: #F0F4F9;
+    --surface-hover: #E8EEF6;
+    --border: #DDE3EA;
+    --border-strong: #C4CDD8;
+    --text: #1F1F1F;
+    --text-secondary: #444746;
+    --text-muted: #5F6368;
+    --accent: #1A73E8;
+    --accent-hover: #0B57D0;
+    --accent-on: #FFFFFF;
+    --accent-soft: #E8F0FE;
+    --accent-border: #AECBFA;
+    --accent-text: #041E49;
+    --warn-bg: #FEF7E0;
+    --warn-border: #F9AB00;
+    --warn-text: #5F370E;
+    --warn-title: #B06000;
+    --err-bg: #FCE8E6;
+    --err-border: #D93025;
+    --err-text: #A50E0E;
+    --ok-text: #137333;
+    --bad-text: #C5221F;
+    --header-bg: rgba(255, 255, 255, 0.88);
+    --header-border: #E1E6EE;
+    --footer-bg: #F0F4F9;
+    --footer-text: #444746;
+    --footer-muted: #5F6368;
+    --hero-bg: linear-gradient(135deg, #0B57D0 0%, #4F46E5 55%, #7C3AED 100%);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 3px rgba(15, 23, 42, 0.03);
+    --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.06);
+    --focus-ring: 0 0 0 3px rgba(26, 115, 232, 0.22);
+    color-scheme: light;
   }
 
-  /* ---------- print ---------- */
-  @media print{
-    body{background:#fff}
-    .header{position:static;backdrop-filter:none}
-    .tabs,.site-footer,.btn,.calc-btn-wrap,.skip{display:none!important}
-    .tab-content{display:block!important;animation:none}
-    .yr-det.collapsed{display:block!important}
-    .guide .guide-body{display:block!important}
-    .card{box-shadow:none;border:1px solid var(--line);break-inside:avoid}
-    .results-card{box-shadow:none}
+  html[data-theme="dark"] {
+    --bg: #131314;
+    --surface: #1E1F20;
+    --surface-2: #282A2C;
+    --surface-hover: #333537;
+    --border: #333537;
+    --border-strong: #444746;
+    --text: #E3E3E3;
+    --text-secondary: #C4C7C5;
+    --text-muted: #9AA0A6;
+    --accent: #A8C7FA;
+    --accent-hover: #D3E3FD;
+    --accent-on: #062E6F;
+    --accent-soft: #1B2838;
+    --accent-border: #395B85;
+    --accent-text: #D3E3FD;
+    --warn-bg: #292214;
+    --warn-border: #F59E0B;
+    --warn-text: #FDE68A;
+    --warn-title: #FBBF24;
+    --err-bg: #2E1616;
+    --err-border: #F28B82;
+    --err-text: #FAD2CF;
+    --ok-text: #81C995;
+    --bad-text: #F28B82;
+    --header-bg: rgba(19, 19, 20, 0.88);
+    --header-border: #2D2F31;
+    --footer-bg: #1E1F20;
+    --footer-text: #C4C7C5;
+    --footer-muted: #9AA0A6;
+    --hero-bg: linear-gradient(135deg, #1A2B4C 0%, #2B244D 60%, #3B223C 100%);
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.45);
+    --focus-ring: 0 0 0 3px rgba(168, 199, 250, 0.28);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: var(--accent-on);
+    padding: 10px 16px; z-index: 100; border-radius: 0 0 10px 0; font-weight: 600;
+  }
+  .skip:focus { left: 0; }
+
+  /* Header — Gemini clean frosted topbar */
+  .header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--header-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--header-border);
+    padding: 14px 28px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  }
+  .header::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gemini-grad);
+  }
+  .header-brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .header h1 {
+    font-family: var(--font-display);
+    font-size: 20px; font-weight: 700; letter-spacing: -0.3px;
+    color: var(--text); white-space: nowrap;
+  }
+  .header .badge {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid var(--accent-border);
+    font-family: var(--font-display);
+    font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 9999px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+  .theme-toggle {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 14px; border-radius: 9999px;
+    border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+    font-family: var(--font-display); font-size: 13px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+  .theme-toggle:active { transform: scale(0.97); }
+  .theme-toggle svg { width: 16px; height: 16px; }
+
+  .subhead-row {
+    max-width: 960px; margin: 24px auto 14px; padding: 0 16px;
+    display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  }
+  .subhead { font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; margin: 0; }
+
+  .page-wrap { display: flex; justify-content: center; max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+  .container { max-width: 960px; flex: 1; min-width: 0; margin: 0 auto 60px; padding: 0; }
+
+  /* Tabs — Gemini pill bar */
+  .tabs {
+    display: flex; gap: 6px; margin-bottom: 18px;
+    padding: 5px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 18px; font-family: var(--font-display);
+    font-size: 13.5px; font-weight: 600;
+    border: none; border-radius: 10px;
+    background: transparent; color: var(--text-secondary);
+    cursor: pointer; transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  }
+  .tab-btn:hover { color: var(--text); background: var(--surface-hover); }
+  .tab-btn.active, .tab-btn[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--accent);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-sm);
+    padding: 26px 28px;
+    margin-bottom: 18px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .card h2 {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 700; letter-spacing: -0.25px;
+    color: var(--text);
+    margin-bottom: 18px; padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card h3 { font-family: var(--font-display); color: var(--text); }
+  .sub-card {
+    padding: 18px 20px; margin-bottom: 0; margin-top: 16px;
+    background: var(--surface-2); border-radius: 12px; border: 1px solid var(--border);
+  }
+
+  /* Forms */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 22px; }
+  .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .field { display: flex; flex-direction: column; gap: 6px; }
+  .field label { font-size: 13.5px; font-weight: 600; color: var(--text); }
+  .field label .hint, .hint { font-weight: 400; color: var(--text-muted); font-size: 12px; }
+  .field input, .field select {
+    padding: 10px 13px;
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 14px; color: var(--text); background: var(--surface);
+    transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+    outline: none; font-family: inherit; width: 100%;
+  }
+  .field input::placeholder, .data-table input::placeholder { color: var(--text-muted); }
+  .field input:focus, .field select:focus {
+    border-color: var(--accent);
+    box-shadow: var(--focus-ring);
+  }
+  .field input:disabled, .field input[readonly] {
+    background: var(--surface-2); color: var(--text-secondary); cursor: default;
+  }
+  .readonly-box {
+    padding: 10px 13px; border: 1px solid var(--border);
+    border-radius: 10px; font-size: 14px;
+    color: var(--text-secondary); background: var(--surface-2);
+    line-height: 1.5; min-height: 42px;
+  }
+  .field-select { position: relative; }
+  .field-select select { appearance: none; padding-right: 36px; cursor: pointer; width: 100%; }
+  .field-select::after {
+    content: '\25be'; position: absolute; right: 13px; bottom: 10px;
+    font-size: 14px; color: var(--text-muted); pointer-events: none; line-height: 1;
+  }
+  optgroup { font-style: normal; font-weight: 700; color: var(--text); background: var(--surface); }
+  option { background: var(--surface); color: var(--text); }
+
+  .checkbox-row { display: flex; align-items: center; gap: 9px; margin-top: 4px; }
+  .checkbox-row input[type=checkbox] {
+    width: 18px; height: 18px; cursor: pointer; accent-color: var(--accent); flex-shrink: 0;
+  }
+  .checkbox-row label { font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer; }
+
+  /* Callouts & Alerts */
+  .info-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+    padding: 14px 18px; border-radius: 12px;
+    font-size: 14px; color: var(--accent-text);
+    margin-bottom: 16px; line-height: 1.65;
+  }
+  .info-box hr { border: none; border-top: 1px solid var(--accent-border); margin: 10px 0; }
+  .rbd-badge {
+    display: inline-block;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    padding: 9px 14px; border-radius: 10px;
+    font-size: 14px; color: var(--accent-text);
+    margin: 14px 0 12px; font-weight: 400; line-height: 1.5;
+  }
+  .rbd-badge strong { font-weight: 600; }
+  .warn-box {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    border-left: 4px solid var(--warn-border);
+    padding: 12px 16px; border-radius: 12px;
+    font-size: 13.5px; color: var(--warn-text);
+    margin: 12px 0 14px; line-height: 1.65;
+  }
+  .warn-box div + div { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(245, 158, 11, 0.35); }
+  .err-box {
+    background: var(--err-bg);
+    border: 1px solid var(--err-border);
+    border-left: 4px solid var(--err-border);
+    padding: 12px 16px; border-radius: 12px;
+    font-size: 14px; color: var(--err-text);
+    margin-bottom: 14px; line-height: 1.5; font-weight: 500;
+  }
+  .table-note {
+    margin-top: 12px; padding: 11px 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; font-size: 13.5px; color: var(--text-secondary);
+  }
+  .dateint { font-variant-numeric: tabular-nums; letter-spacing: 0.25px; }
+  .bad-date { border-color: var(--err-border) !important; background: var(--err-bg) !important; }
+  #dcBenRows .dateint { min-width: 112px; }
+  #dcBenRows select { min-width: 185px; }
+
+  /* Buttons — Material 3 pills */
+  .btn-row { display: flex; gap: 10px; margin-top: 16px; align-items: center; flex-wrap: wrap; }
+  .btn {
+    padding: 10px 26px; border: none; border-radius: 9999px;
+    font-family: var(--font-display); font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+    letter-spacing: 0.1px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary {
+    background: var(--accent); color: var(--accent-on);
+    box-shadow: 0 2px 8px rgba(26, 115, 232, 0.25);
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+  .btn-secondary {
+    background: var(--surface-2); color: var(--text);
+    border: 1px solid var(--border-strong);
+  }
+  .btn-secondary:hover { background: var(--surface-hover); }
+  .btn-accent-outline {
+    background: var(--accent-soft); color: var(--accent);
+    border: 1px solid var(--accent-border);
+  }
+  .btn-accent-outline:hover { filter: brightness(0.96); }
+  .btn-sm { padding: 7px 16px; font-size: 13.5px; }
+  .btn-danger-sm {
+    padding: 5px 10px; font-size: 12px;
+    background: var(--surface-2); color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 8px;
+    cursor: pointer; font-family: inherit; transition: all 0.15s;
+  }
+  .btn-danger-sm:hover { background: var(--err-border); color: #FFFFFF; border-color: var(--err-border); }
+  .calc-btn-wrap { display: flex; justify-content: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+  .calc-btn-wrap .btn { padding: 12px 40px; font-size: 15px; }
+
+  /* Tables */
+  .data-table-wrap, .yr-det { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .data-table-wrap { margin-top: 12px; }
+  .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .data-table th {
+    background: var(--surface-2); color: var(--text-secondary);
+    font-family: var(--font-display); font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+    padding: 10px 9px; text-align: left;
+    border-bottom: 1px solid var(--border-strong); white-space: nowrap;
+  }
+  .data-table td { padding: 7px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .data-table input, .data-table select {
+    width: 100%; padding: 7px 9px;
+    border: 1px solid var(--border-strong); border-radius: 8px;
+    font-size: 14px; color: var(--text); background: var(--surface);
+    outline: none; font-family: inherit;
+  }
+  .data-table input:focus, .data-table select:focus { border-color: var(--accent); box-shadow: var(--focus-ring); }
+  .data-table .num-input { min-width: 74px; max-width: 96px; text-align: right; }
+  .data-table .year-input { max-width: 84px; }
+  .data-table .actions-col { text-align: center; min-width: 48px; }
+  .data-table .sum-row td { border-top: 2px solid var(--border-strong); font-weight: 600; font-size: 14px; padding-top: 10px; }
+  .data-table .sum-row .ok { color: var(--ok-text); }
+  .data-table .sum-row .bad { color: var(--bad-text); }
+
+  /* Results Card */
+  .results-card {
+    border: 1.5px solid var(--accent-border);
+    border-radius: 16px; padding: 0; overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .results-header {
+    background: var(--hero-bg); color: #FFFFFF;
+    padding: 15px 24px; font-family: var(--font-display);
+    font-size: 16px; font-weight: 700; letter-spacing: -0.1px;
+  }
+  .results-body { padding: 24px; }
+  .yr-group {
+    margin-bottom: 10px; border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden; background: var(--surface);
+  }
+  .yr-hdr {
+    display: flex; align-items: center; gap: 16px;
+    padding: 12px 16px; background: var(--surface-2);
+    cursor: pointer; border-bottom: 1px solid var(--border);
+    user-select: none; transition: background 0.12s;
+  }
+  .yr-hdr:hover { background: var(--surface-hover); }
+  .yr-hdr .tog { width: 18px; text-align: center; font-size: 12px; color: var(--text-muted); transition: transform 0.2s; }
+  .yr-hdr .tog.open { transform: rotate(90deg); }
+  .yr-hdr .yl { font-family: var(--font-display); font-weight: 700; color: var(--accent); min-width: 56px; }
+  .yr-hdr .yi { color: var(--text-secondary); font-size: 14px; }
+  .yr-hdr .yr { font-family: var(--font-display); font-weight: 700; color: var(--text); font-size: 15px; margin-left: auto; font-variant-numeric: tabular-nums; }
+  .yr-det { padding: 0; }
+  .yr-det.collapsed { display: none; }
+  .dtbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .dtbl th {
+    background: var(--surface-2); color: var(--text-secondary);
+    font-family: var(--font-display); font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.35px;
+    padding: 9px 16px; text-align: right; border-bottom: 1px solid var(--border);
+  }
+  .dtbl th:first-child { text-align: left; }
+  .dtbl td {
+    padding: 8px 16px; text-align: right;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums; vertical-align: top; color: var(--text);
+  }
+  .dtbl td:first-child { text-align: left; color: var(--text); font-weight: 500; }
+  .dtbl tr:last-child td { border-bottom: none; }
+  .sum-line {
+    margin-top: 16px; font-size: 14px; font-weight: 500;
+    color: var(--text); padding: 12px 16px;
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+  }
+  .rnote {
+    margin-top: 16px; font-size: 12.5px; color: var(--text-muted);
+    line-height: 1.6; padding: 12px 16px;
+    background: var(--surface-2); border-radius: 10px; border: 1px solid var(--border);
+  }
+  .hidden { display: none !important; }
+
+  /* Rules & Guidance tab */
+  .rules-hero {
+    background: var(--hero-bg); color: #FFFFFF;
+    border: none; padding: 30px 32px;
+  }
+  .rules-hero h2 { color: #FFFFFF; border: none; padding: 0; margin-bottom: 8px; font-size: 22px; }
+  .rules-hero p { font-size: 15px; opacity: 0.94; line-height: 1.65; max-width: 72ch; color: #FFFFFF; }
+  .trap-card { border: 1.5px solid var(--warn-border); background: var(--warn-bg); }
+  .trap-card h2 { color: var(--warn-title); border-bottom-color: rgba(245, 158, 11, 0.35); }
+  .trap-card p { color: var(--warn-text); }
+  .disclaimer-card { border: 1px solid var(--warn-border); background: var(--warn-bg); }
+  .disclaimer-card h2 { color: var(--warn-title); border-bottom-color: rgba(245, 158, 11, 0.35); font-size: 16px; }
+  .disclaimer-body { font-size: 14px; color: var(--warn-text); line-height: 1.75; }
+  .disclaimer-sub {
+    margin-top: 16px; padding: 14px 18px;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    border-radius: 10px;
+  }
+  .rule-card h3 { font-size: 16px; color: var(--text); margin: 22px 0 8px; }
+  .rule-card h3:first-of-type { margin-top: 0; }
+  .rule-card p { font-size: 14.5px; color: var(--text-secondary); line-height: 1.75; margin-bottom: 10px; }
+  .rule-card ul { margin: 0 0 12px 20px; font-size: 14.5px; color: var(--text-secondary); line-height: 1.75; }
+  .rule-card li { margin-bottom: 5px; }
+  .callout {
+    border-left: 4px solid var(--accent); background: var(--accent-soft);
+    color: var(--accent-text); padding: 14px 18px; border-radius: 10px;
+    margin: 14px 0; font-size: 14.5px; line-height: 1.7;
+  }
+  .callout.warn { border-left-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+  .ref-table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 12px 0; }
+  .ref-table th {
+    background: var(--surface-2); padding: 10px 12px; text-align: left;
+    border-bottom: 1px solid var(--border-strong);
+    font-family: var(--font-display); font-weight: 600; font-size: 11.5px;
+    text-transform: uppercase; letter-spacing: 0.35px; color: var(--text-secondary);
+  }
+  .ref-table td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text); }
+  .ref-table tr:last-child td { border-bottom: none; }
+  .guide-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .guide { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow: hidden; }
+  .guide[open] { border-color: var(--accent); }
+  .guide summary {
+    cursor: pointer; padding: 14px 44px 14px 18px;
+    font-family: var(--font-display); font-size: 15px; font-weight: 600;
+    color: var(--text); list-style: none; display: flex; flex-direction: column; gap: 3px; position: relative;
+  }
+  .guide summary::-webkit-details-marker { display: none; }
+  .guide summary::after { content: "+"; position: absolute; right: 18px; top: 12px; font-size: 20px; color: var(--accent); }
+  .guide[open] summary::after { content: "\2212"; }
+  .guide summary:hover { background: var(--surface-2); }
+  .guide-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.45px; text-transform: uppercase; color: var(--accent); }
+  .guide-body { padding: 4px 18px 16px; border-top: 1px solid var(--border); }
+  .guide-body .lead { font-size: 15.5px !important; color: var(--text) !important; font-weight: 500; margin-top: 12px; }
+  .guide-body h3 { margin-top: 20px !important; }
+
+  /* Footer */
+  .site-footer {
+    background: var(--footer-bg); color: var(--footer-text);
+    border-top: 1px solid var(--border);
+    margin-top: 40px; padding: 28px 24px; font-size: 13px; line-height: 1.8;
+  }
+  .site-footer .inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; }
+  .site-footer strong { color: var(--text); font-family: var(--font-display); }
+  .site-footer a { color: var(--accent); text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; }
+  .site-footer .foot-bottom {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--border); font-size: 12px; color: var(--footer-muted);
+  }
+
+  /* Embed mode */
+  html.is-embed body { background: transparent; }
+  html.is-embed .header, html.is-embed .subhead-row, html.is-embed .site-footer, html.is-embed .skip { display: none !important; }
+  html.is-embed .page-wrap { padding: 0 12px; }
+  html.is-embed .container { margin-bottom: 24px; }
+
+  /* Mobile Hardening */
+  @media (max-width: 700px) {
+    .header { padding: 12px 14px; }
+    .header h1 { font-size: 17px; }
+    .page-wrap { padding: 0 10px; }
+    .subhead-row { padding: 0 10px; margin-top: 16px; }
+    .form-grid, .form-grid.three { grid-template-columns: 1fr; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab-btn { white-space: nowrap; flex: 0 0 auto; padding: 9px 14px; font-size: 13px; }
+    .card { padding: 18px 14px; border-radius: 14px; }
+    .results-body { padding: 14px 10px; }
+    .yr-hdr { flex-wrap: wrap; gap: 6px; padding: 10px 12px; }
+    .yr-hdr .yl { min-width: 44px; }
+    .yr-hdr .yi { font-size: 12.5px; order: 3; width: 100%; }
+    .dtbl { min-width: 400px; font-size: 12.5px; }
+    .dtbl th, .dtbl td { padding: 6px 8px; }
+    .data-table { font-size: 12.5px; }
+    .data-table th, .data-table td { padding: 5px 6px; }
+    .field input, .field select, .data-table input, .data-table select,
+    .dateint, input[type=number], input[type=text], select { font-size: 16px; }
+    .calc-btn-wrap .btn { padding: 11px 28px; font-size: 14.5px; }
+  }
+  @media (max-width: 480px) {
+    .header h1 { font-size: 15.5px; }
+    .header .badge { font-size: 10px; padding: 2px 8px; }
+    .theme-toggle span { display: none; }
+    .theme-toggle { padding: 8px; }
+    .data-table .num-input { max-width: 74px; }
+    .data-table .year-input { max-width: 72px; }
+  }
+  @media print {
+    :root, html[data-theme="dark"] {
+      --bg: #FFFFFF; --surface: #FFFFFF; --surface-2: #F6F8FB;
+      --text: #111827; --text-secondary: #374151; --border: #E3E8EF;
+    }
+    .tabs, .site-footer, .btn, .calc-btn-wrap, .skip, .theme-toggle { display: none !important; }
+    .tab-content { display: block !important; }
+    .yr-det.collapsed { display: block !important; }
+    .guide .guide-body { display: block !important; }
+    body { background: #FFFFFF; color: #111827; }
+    .card { box-shadow: none; border: 1px solid #E3E8EF; break-inside: avoid; }
   }
 </style>
 </head>
@@ -291,16 +562,18 @@
 <a class="skip" href="#main">Skip to the calculator</a>
 
 <header class="header">
-  <div class="header-inner">
-    <svg class="brand-logo" viewBox="-1 -1 323 102" role="img" aria-label="RMD"><rect x="0" y="0" width="100" height="100" rx="12" fill="#23185F" stroke="#000" stroke-width="1"/><rect x="110.346" y="0" width="100" height="100" rx="12" fill="#23185F" stroke="#000" stroke-width="1"/><rect x="220.692" y="0" width="100" height="100" rx="12" fill="#23185F" stroke="#000" stroke-width="1"/><g fill="#fff" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="100"><text x="50" y="84.67" text-anchor="middle">R</text><text x="160.346" y="84.67" text-anchor="middle">M</text><text x="270.692" y="84.67" text-anchor="middle">D</text></g></svg>
-    <h1><span class="sr-only">RMD </span>Calculator</h1>
+  <div class="header-brand">
+    <h1>RMD Calculator</h1>
     <span class="badge">SECURE 2.0</span>
-    <span class="privacy">Runs in your browser &middot; nothing is stored</span>
   </div>
+  <button type="button" id="themeToggle" class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode">
+    <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
 </header>
 
 <div class="subhead-row">
-  <p class="intro-title">Required Minimum Distributions, worked out properly.</p>
   <p class="subhead">Calculate Required Minimum Distributions for active, terminated and deceased participants &mdash; built to the SECURE 2.0 applicable ages and the July 2024 final regulations.</p>
 
 </div>
@@ -375,8 +648,8 @@
           <input type="text" id="atRbdDate" readonly>
         </div>
       </div>
-      <div class="card" style="padding:16px 20px;margin-bottom:0;margin-top:16px;">
-        <h3 style="font-size:15px;font-weight:600;color:#0F2E52;margin-bottom:12px;border:none;padding:0;">Beneficiary Designation</h3>
+      <div class="sub-card">
+        <h3 style="font-size:15px;font-weight:600;margin-bottom:12px;border:none;padding:0;">Beneficiary Designation</h3>
         <div class="form-grid">
           <div class="field field-select">
             <label>Marital Status</label>
@@ -401,7 +674,7 @@
     </div>
     <div class="card">
       <h2>RMD Years</h2>
-      <p style="font-size:15px;color:#6B7280;margin-bottom:14px;">Add each year. RMD = (Dec 31 balance of the prior year) &divide; the applicable distribution period. Enter any amount already distributed for that year to see the remaining requirement.</p>
+      <p style="font-size:15px;color:var(--text-muted);margin-bottom:14px;">Add each year. RMD = (Dec 31 balance of the prior year) &divide; the applicable distribution period. Enter any amount already distributed for that year to see the remaining requirement.</p>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead><tr><th style="min-width:80px;">Year</th><th style="min-width:180px;">Prior Year-End Balance ($)</th><th style="min-width:150px;">Already Distributed ($)</th><th class="actions-col"></th></tr></thead>
@@ -412,9 +685,10 @@
         <button class="btn btn-secondary btn-sm" onclick="atAddYear()">+ Add Year</button>
       </div>
     </div>
+    <div id="atErr" class="err-box hidden" role="alert"></div>
     <div class="calc-btn-wrap">
       <button class="btn btn-primary" onclick="atCalc()">Calculate RMD</button>
-      <button class="btn btn-secondary" onclick="atReset()">Reset</button>
+      <button class="btn btn-secondary" onclick="atReset()" style="margin-left:12px;">Reset</button>
     </div>
     <div id="atResults" class="hidden">
       <div class="card results-card">
@@ -423,7 +697,7 @@
           <div id="atRulesSummary" class="info-box"></div>
           <div id="atResultsContainer"></div>
           <div id="atResultsSummary" class="sum-line"></div>
-          <button class="btn btn-secondary btn-sm" onclick="switchTab('rules')" style="margin-top:12px;">&#8505;&#65039; Rules &amp; Guidance</button>
+          <button class="btn btn-accent-outline btn-sm" onclick="switchTab('rules')" style="margin-top:12px;">&#8505;&#65039; Rules &amp; Guidance</button>
           <button class="btn btn-secondary btn-sm" onclick="atGenReport()" style="margin-top:12px;">&#128203; Generate Report (PDF)</button>
           <div class="rnote"><strong>Important:</strong> Estimates only. Uses the IRS Uniform Lifetime Table (Table III) or Joint Life and Last Survivor Table (Table II) per &sect;1.401(a)(9)-9. See disclaimer below.</div>
         </div>
@@ -433,7 +707,7 @@
 
   <!-- TAB 2: DECEASED -->
   <div id="tab-deceased" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-deceased" tabindex="0">
-    <p style="font-size:15px;color:#6B7280;margin:-4px 0 16px;">Use this tab when the beneficiaries still share one combined balance that gets split by their designated percentage &mdash; the account has <strong>not</strong> been divided into separate inherited accounts. If it has, use the <a href="#" onclick="switchTab('deceased-seg');return false">Deceased &mdash; Segregated</a> tab instead.</p>
+    <p style="font-size:15px;color:var(--text-muted);margin:-4px 0 16px;">Use this tab when the beneficiaries still share one combined balance that gets split by their designated percentage &mdash; the account has <strong>not</strong> been divided into separate inherited accounts. If it has, use the <a href="#" onclick="switchTab('deceased-seg');return false">Deceased &mdash; Segregated</a> tab instead.</p>
     <div class="card">
       <h2>Account &amp; Owner Details</h2>
       <div class="info-box"><strong>Before you begin:</strong> Gather the owner's DOB and DOD, each beneficiary's DOB, type and designated percentage, and the year-end balance(s). The rules differ sharply depending on whether death occurred before or on/after the Required Beginning Date, and on whether each beneficiary is an Eligible Designated Beneficiary.</div>
@@ -485,7 +759,7 @@
       <div class="form-grid" style="margin-top:8px;">
         <div class="field">
           <label>Year-of-Death RMD Still Outstanding? <span class="hint">(owner's own final RMD)</span></label>
-          <input type="text" id="dcYodRmd" readonly>
+          <div id="dcYodRmd" class="readonly-box">&mdash;</div>
         </div>
         <div class="field">
           <label>First Beneficiary RMD Year <span class="hint">(auto)</span></label>
@@ -507,10 +781,24 @@
           </div>
           <span class="hint" style="margin-left:26px;">Only available where death was before the RBD and the plan/agreement permits.</span>
         </div>
+        <div class="field hidden" id="dcRothAllField">
+          <div class="checkbox-row">
+            <input type="checkbox" id="dcRothAll" checked onchange="dcRefresh()">
+            <label for="dcRothAll">100% of participant's plan balance is in Designated Roth</label>
+          </div>
+          <span class="hint" style="margin-left:26px;">Final regs: pre-RBD treatment applies only if the entire plan balance is Designated Roth. If any pre-tax balance exists in the plan, untick this box.</span>
+        </div>
+        <div class="field" id="dcSpouse327Field">
+          <div class="checkbox-row">
+            <input type="checkbox" id="dcSpouse327" checked onchange="dcRefresh()">
+            <label for="dcSpouse327">Surviving spouse elects SECURE 2.0 &sect;327 (treated as deceased participant)</label>
+          </div>
+          <span class="hint" style="margin-left:26px;">Applies to sole surviving spouse when RMDs start in 2024+. Uses Uniform Lifetime Table (spouse's age) or, if post-RBD, greater of Uniform Lifetime or decedent's remaining Table I.</span>
+        </div>
       </div>
     </div>
     <div class="card">
-      <h2>Beneficiaries <span class="hint" style="font-weight:400;font-size:15px;color:#9CA3AF;">(up to 10)</span></h2>
+      <h2>Beneficiaries <span class="hint" style="font-weight:400;font-size:15px;color:var(--text-muted);">(up to 10)</span></h2>
       <div class="info-box" style="font-size:13px;">Minor-child, close-in-age and sole-spouse status are detected automatically from the dates you enter. Tick <em>Disabled</em> or <em>Chr. ill</em> where documentation supports it &mdash; both make the beneficiary an EDB. For a trust, enter the DOB of the oldest countable underlying beneficiary.</div>
       <div class="data-table-wrap">
         <table class="data-table">
@@ -524,7 +812,7 @@
     </div>
     <div class="card">
       <h2>RMD Years</h2>
-      <p style="font-size:15px;color:#6B7280;margin-bottom:14px;">Add each year. Years with no annual RMD requirement are shown as $0 with the applicable deadline noted.</p>
+      <p style="font-size:15px;color:var(--text-muted);margin-bottom:14px;">Add each year. Years with no annual RMD requirement are shown as $0 with the applicable deadline noted.</p>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead><tr><th style="min-width:80px;">Year</th><th style="min-width:200px;">Prior Year-End Balance ($)</th><th class="actions-col"></th></tr></thead>
@@ -533,6 +821,7 @@
       </div>
       <div class="btn-row" style="margin-top:12px;"><button class="btn btn-secondary btn-sm" onclick="dcAddYear()">+ Add Year</button></div>
     </div>
+    <div id="dcErr" class="err-box hidden" role="alert"></div>
     <div class="calc-btn-wrap">
       <button class="btn btn-primary" onclick="dcCalc()">Calculate RMD</button>
       <button class="btn btn-secondary" onclick="dcReset()" style="margin-left:12px;">Reset</button>
@@ -544,7 +833,7 @@
           <div id="dcRulesSummary" class="info-box"></div>
           <div id="dcResultsContainer"></div>
           <div id="dcResultsSummary" class="sum-line"></div>
-          <button class="btn btn-secondary btn-sm" onclick="switchTab('rules')" style="margin-top:12px;">&#8505;&#65039; Rules &amp; Guidance</button>
+          <button class="btn btn-accent-outline btn-sm" onclick="switchTab('rules')" style="margin-top:12px;">&#8505;&#65039; Rules &amp; Guidance</button>
           <button class="btn btn-secondary btn-sm" onclick="dcGenReport()" style="margin-top:12px;">&#128203; Generate Report (PDF)</button>
           <div class="rnote"><strong>Important:</strong> Estimates only. Based on IRS Table I (Single Life Expectancy) and the July 2024 final regulations under &sect;401(a)(9). See disclaimer below.</div>
         </div>
@@ -554,7 +843,7 @@
 
   <!-- TAB 2B: DECEASED — SEGREGATED -->
   <div id="tab-deceased-seg" class="tab-content" role="tabpanel" aria-labelledby="tabbtn-deceased-seg" tabindex="0">
-    <p style="font-size:15px;color:#6B7280;margin:-4px 0 16px;">Use this tab to calculate <strong>one beneficiary's own RMD</strong> once the inherited account has already been split into a separate account for each beneficiary &mdash; you only need this beneficiary's own information and their own balance, not anyone else's share. If the account is still one shared balance, use the <a href="#" onclick="switchTab('deceased');return false">Deceased &mdash; Not Segregated</a> tab instead.</p>
+    <p style="font-size:15px;color:var(--text-muted);margin:-4px 0 16px;">Use this tab to calculate <strong>one beneficiary's own RMD</strong> once the inherited account has already been split into a separate account for each beneficiary &mdash; you only need this beneficiary's own information and their own balance, not anyone else's share. If the account is still one shared balance, use the <a href="#" onclick="switchTab('deceased');return false">Deceased &mdash; Not Segregated</a> tab instead.</p>
     <div class="card">
       <h2>Beneficiary &amp; Owner Details</h2>
       <div class="info-box"><strong>Before you begin:</strong> Gather this beneficiary's own DOB and type, the owner's DOB and DOD, and this beneficiary's own segregated year-end balance(s). Minor-child, close-in-age and sole-spouse status are detected automatically from the dates you enter &mdash; tick <em>Disabled</em> or <em>Chr. ill</em> below where documentation supports it, since both make the beneficiary an EDB. For a trust, enter the DOB of the oldest countable underlying beneficiary. The rules differ sharply depending on whether death occurred before or on/after the Required Beginning Date.</div>
@@ -632,7 +921,7 @@
       <div class="form-grid" style="margin-top:8px;">
         <div class="field">
           <label>Year-of-Death RMD Still Outstanding? <span class="hint">(owner's own final RMD)</span></label>
-          <input type="text" id="dgYodRmd" readonly>
+          <div id="dgYodRmd" class="readonly-box">&mdash;</div>
         </div>
         <div class="field">
           <label>First Beneficiary RMD Year <span class="hint">(auto)</span></label>
@@ -647,12 +936,26 @@
           </div>
           <span class="hint" style="margin-left:26px;">Only available where death was before the RBD and the plan/agreement permits.</span>
         </div>
+        <div class="field hidden" id="dgRothAllField">
+          <div class="checkbox-row">
+            <input type="checkbox" id="dgRothAll" checked onchange="dgRefresh()">
+            <label for="dgRothAll">100% of participant's plan balance is in Designated Roth</label>
+          </div>
+          <span class="hint" style="margin-left:26px;">Final regs: pre-RBD treatment applies only if the entire plan balance is Designated Roth. If any pre-tax balance exists in the plan, untick this box.</span>
+        </div>
+        <div class="field" id="dgSpouse327Field">
+          <div class="checkbox-row">
+            <input type="checkbox" id="dgSpouse327" checked onchange="dgRefresh()">
+            <label for="dgSpouse327">Surviving spouse elects SECURE 2.0 &sect;327 (treated as deceased participant)</label>
+          </div>
+          <span class="hint" style="margin-left:26px;">Applies to sole surviving spouse when RMDs start in 2024+. Uses Uniform Lifetime Table (spouse's age) or, if post-RBD, greater of Uniform Lifetime or decedent's remaining Table I.</span>
+        </div>
       </div>
       <div id="dgBenClass"></div>
     </div>
     <div class="card">
-      <h2>RMD Years &amp; Balance <span class="hint" style="font-weight:400;font-size:15px;color:#9CA3AF;">(this beneficiary's own segregated account)</span></h2>
-      <p style="font-size:15px;color:#6B7280;margin-bottom:14px;">Add each year and this beneficiary's own prior year-end balance &mdash; from their own segregated account, not a shared total.</p>
+      <h2>RMD Years &amp; Balance <span class="hint" style="font-weight:400;font-size:15px;color:var(--text-muted);">(this beneficiary's own segregated account)</span></h2>
+      <p style="font-size:15px;color:var(--text-muted);margin-bottom:14px;">Add each year and this beneficiary's own prior year-end balance &mdash; from their own segregated account, not a shared total.</p>
       <div class="data-table-wrap">
         <table class="data-table">
           <thead><tr><th style="min-width:80px;">Year</th><th style="min-width:200px;">Prior Year-End Balance ($)</th><th class="actions-col"></th></tr></thead>
@@ -661,6 +964,7 @@
       </div>
       <div class="btn-row" style="margin-top:12px;"><button class="btn btn-secondary btn-sm" onclick="dgAddYear()">+ Add Year</button></div>
     </div>
+    <div id="dgErr" class="err-box hidden" role="alert"></div>
     <div class="calc-btn-wrap">
       <button class="btn btn-primary" onclick="dgCalc()">Calculate RMD</button>
       <button class="btn btn-secondary" onclick="dgReset()" style="margin-left:12px;">Reset</button>
@@ -672,7 +976,7 @@
           <div id="dgRulesSummary" class="info-box"></div>
           <div id="dgResultsContainer"></div>
           <div id="dgResultsSummary" class="sum-line"></div>
-          <button class="btn btn-secondary btn-sm" onclick="switchTab('rules')" style="margin-top:12px;">&#8505;&#65039; Rules &amp; Guidance</button>
+          <button class="btn btn-accent-outline btn-sm" onclick="switchTab('rules')" style="margin-top:12px;">&#8505;&#65039; Rules &amp; Guidance</button>
           <button class="btn btn-secondary btn-sm" onclick="dgGenReport()" style="margin-top:12px;">&#128203; Generate Report (PDF)</button>
           <div class="rnote"><strong>Important:</strong> Estimates only. Based on IRS Table I (Single Life Expectancy) and the July 2024 final regulations under &sect;401(a)(9). See disclaimer below.</div>
         </div>
@@ -685,11 +989,11 @@
 
     <div class="card rules-hero">
       <h2 style="color:#fff;border:none;padding:0;margin-bottom:8px;font-size:22px;">RMD Rules &amp; Guidance</h2>
-      <p style="font-size:15px;opacity:0.92;line-height:1.65;">A working reference to the rules this calculator applies, current to the SECURE 2.0 applicable ages and the final regulations issued 19 July 2024. Written for people who process distributions rather than for participants.</p>
+      <p style="font-size:15px;opacity:0.92;line-height:1.65;max-width:72ch;">A working reference to the rules this calculator applies, current to the SECURE 2.0 applicable ages and the final regulations issued 19 July 2024. Written for people who process distributions rather than for participants.</p>
     </div>
 
-    <div class="card rule-card" style="border:2px solid #B45309;background:#FFFBEB;">
-      <h2 style="color:#B45309;border-bottom-color:#FCD34D;">The trap most calculators still get wrong</h2>
+    <div class="card rule-card trap-card">
+      <h2>The trap most calculators still get wrong</h2>
       <p>Between the SECURE Act in 2019 and the final regulations in 2024, the industry genuinely did not know whether a beneficiary subject to the 10-year rule also owed annual RMDs along the way. Many tools were written during that gap and never revisited.</p>
       <p>The final regulations settled it, and the answer depends on one fact:</p>
       <div class="callout warn">
@@ -725,7 +1029,7 @@
         <li>The plan document actually permits the deferral. It is optional, and not every plan adopts it.</li>
       </ul>
       <h3>Roth accounts</h3>
-      <p>Roth IRAs have never carried a lifetime RMD. Since 2024, under SECURE 2.0 &sect;325, neither do designated Roth accounts in a 401(k), 403(b) or governmental 457(b) &mdash; though RMDs were still required from those accounts for 2023 and earlier. A Roth owner therefore has no RBD, which means their beneficiaries are always treated as inheriting <em>before</em> the RBD.</p>
+      <p>Roth IRAs have never carried a lifetime RMD, so a Roth IRA owner always has no RBD and beneficiaries are always treated as inheriting <em>before</em> the RBD. Since 2024, under SECURE 2.0 &sect;325, designated Roth accounts in a 401(k), 403(b) or governmental 457(b) also have no lifetime RMD (RMDs were still required for 2023 and earlier). Under the July 2024 final regulations, however, a designated Roth employer-plan owner is deemed to have died before the RBD <strong>only if 100% of their balance in the plan is in a designated Roth account</strong>; if any pre-tax balance remains in the same plan and death occurs on or after the RBD, the designated Roth balance is still subject to annual RMDs during the 10-year period. In addition, distributions from a designated Roth account do not count toward satisfying a pre-tax plan RMD.</p>
     </div>
 
     <div class="card rule-card">
@@ -757,16 +1061,17 @@
         <li><strong>Minor child means the participant's own child.</strong> A grandchild, niece or nephew under 21 is not an EDB. And the exception ends at 21, not at the age of majority: life-expectancy payments run until the child turns 21, then the 10-year rule takes over, so the account must be empty by 31 December of the year they turn 31.</li>
         <li><strong>Charities are corrosive.</strong> Naming a charity alongside individuals, without separate accounts, makes the <em>whole</em> account a Non-Designated Beneficiary account. A 10% charitable share can put the other 90% on the 5-year rule.</li>
         <li><strong>Separate accounts must be established by 31 December of the year following death.</strong> Do it and each beneficiary uses their own life expectancy and their own category. Miss the date and everyone is measured by the oldest beneficiary and by the least favourable category present.</li>
-        <li><strong>A see-through trust is not an estate.</strong> A conduit trust generally passes the underlying beneficiary's status straight through. An accumulation trust is usually treated as a Non-Eligible Designated Beneficiary, unless it qualifies as an applicable multi-beneficiary trust for a disabled or chronically ill beneficiary.</li>
+        <li><strong>A see-through trust is not an estate.</strong> A conduit trust generally passes the underlying beneficiary's status straight through. An accumulation trust is usually treated as a Non-Eligible Designated Beneficiary, unless it qualifies as a Type II applicable multi-beneficiary trust (AMBT) for a disabled or chronically ill beneficiary. Under the July 2024 final regulations, <em>any</em> see-through trust whose terms require immediate division into separate sub-trusts upon death (without trustee discretion) receives separate-account treatment per beneficiary.</li>
+        <li><strong>Documentation deadlines (employer plans vs. IRAs).</strong> For employer-sponsored plans, documentation for disabled/chronically ill EDBs and trust beneficiaries must be provided to the plan administrator by <strong>31 October of the year following death</strong>. Under the July 2024 final regulations, <strong>IRAs are exempt</strong> from these documentation requirements.</li>
       </ul>
       <h3>Surviving spouses</h3>
-      <p>A spouse has more options than anyone else. They may roll the balance over or treat an inherited IRA as their own, which restarts the ordinary owner rules from scratch. If they stay a beneficiary, they may defer the start of payments until the year the participant would have reached the applicable age. And since 2024, SECURE 2.0 &sect;327 lets a sole spouse elect to be treated as the participant &mdash; using the <em>Uniform Lifetime</em> table rather than Table&nbsp;I, which produces a materially smaller distribution. For plan accounts where death occurred before the RBD, that treatment is the default.</p>
+      <p>A spouse has more options than anyone else. They may roll the balance over or treat an inherited IRA as their own at any time, which restarts the ordinary owner rules from scratch &mdash; though if they first used the 10-year rule and roll over after reaching RMD age, the July 2024 final regulations require taking any missed <strong>hypothetical RMDs</strong> first. If they stay a beneficiary, they may defer the start of payments until the year the participant would have reached the applicable age. When a sole spouse's RMDs would begin in 2024 or later, SECURE 2.0 &sect;327 lets them elect to be treated as the participant &mdash; using the <em>Uniform Lifetime</em> table on the spouse's own age (or, for post-RBD deaths, the greater of Uniform Lifetime or the decedent's remaining Table&nbsp;I life expectancy). For plan accounts where death occurred before the RBD, that treatment is automatic; after the surviving spouse dies, however, their subsequent beneficiaries are treated as Non-Eligible Designated Beneficiaries (10-year rule, no stretch).</p>
     </div>
 
     <div class="card rule-card">
       <h2>Deadlines, aggregation and getting it wrong</h2>
       <h3>Year-of-death RMD</h3>
-      <p>If a participant dies on or after their RBD, their own RMD for the year of death still has to come out, and it is the beneficiaries who must take it. The final regulations automatically waive the excise tax if it is distributed by the beneficiary's tax filing deadline for the year following death.</p>
+      <p>If a participant dies on or after their RBD, their own RMD for the year of death still has to come out, and multiple beneficiaries of the same account may satisfy it in any proportion they choose. (If an IRA owner held multiple IRAs with non-identical beneficiary designations, the unpaid year-of-death RMD must be allocated pro-rata across each IRA based on prior year-end balances.) The final regulations automatically waive the &sect;4974 excise tax if the shortfall is distributed by the <strong>later of</strong> 31 December of the year following death or the beneficiary's tax filing deadline (including extensions) for that year.</p>
       <h3>Aggregation</h3>
       <ul>
         <li>An RMD is calculated <strong>separately for every account</strong>, always.</li>
@@ -956,7 +1261,7 @@ The first distribution year is the year the applicable age is reached, but payme
 <h3>The deadline, and the relief</h3>
 <p>Strictly, the year-of-death RMD is due by 31 December of the year of death &mdash; which is unhelpful when someone dies in late December, or when the estate takes months to identify beneficiaries.</p>
 <div class="callout">
-The July 2024 final regulations added an <strong>automatic waiver of the &sect;4974 excise tax</strong> where the year-of-death amount is distributed by the beneficiary's tax filing deadline, including extensions, for the year following the participant's death. No Form 5329 request needed.
+The July 2024 final regulations added an <strong>automatic waiver of the &sect;4974 excise tax</strong> where the year-of-death amount is distributed by the <strong>later of</strong> 31 December of the year following the participant's death or the beneficiary's tax filing deadline (including extensions) for that year. No Form 5329 request needed.
 </div>
 
 <h3>Where it gets missed</h3>
@@ -1004,20 +1309,20 @@ A <strong>sole surviving spouse recalculates</strong> &mdash; looking up Table I
 
   <!-- DISCLAIMER -->
   <div class="card disclaimer-card">
-    <h2 style="color:#B45309;border-bottom-color:#FCD34D;font-size:16px;">⚠️ Disclaimer &amp; Terms of Use</h2>
-    <div style="font-size:15px;color:#78350F;line-height:1.8;">
+    <h2>⚠️ Disclaimer &amp; Terms of Use</h2>
+    <div class="disclaimer-body">
       <p style="margin-bottom:10px;"><strong>For Estimation Purposes Only.</strong> This calculator provides <em>estimates</em> of Required Minimum Distributions (RMDs) based on user-provided inputs and IRS life expectancy tables. It is not a substitute for professional tax or legal advice. Actual RMD amounts may differ based on your specific plan documents, beneficiary designations, account valuations, and applicable tax laws.</p>
       <p style="margin-bottom:10px;"><strong>No Warranty.</strong> The calculations are provided “as is” without any warranty, express or implied, including but not limited to warranties of merchantability or fitness for a particular purpose. We make no representation or guarantee that the results are accurate, complete, or current.</p>
       <p style="margin-bottom:10px;"><strong>No Liability.</strong> The creators, developers, and distributors of this calculator shall not be held liable for any damages, losses, penalties, or tax liabilities arising from the use of or reliance upon the information provided herein. Users are solely responsible for verifying all calculations and consulting with a qualified tax advisor, CPA, or legal professional regarding their individual circumstances.</p>
       <p style="margin-bottom:10px;"><strong>IRS Compliance.</strong> Tax laws, IRS regulations, and life expectancy tables are subject to change. The tables used in this calculator (Table I — Single Life Expectancy, Table II — Joint and Last Survivor, Table III — Uniform Lifetime) are based on the most recent IRS Publication 590-B as of the date of publication. Users should always refer to the official IRS publications for authoritative guidance.</p>
       <p style="margin-bottom:10px;"><strong>Life expectancy tables.</strong> Table I (Single Life) and Table III (Uniform Lifetime) are reproduced from Reg. §1.401(a)(9)-9 as published. Table II (Joint Life and Last Survivor) is generated from the same mortality basis and has been checked cell-by-cell against the published values for owner ages 70–80; it may differ from the printed table by up to 0.1 in a small number of cells outside that range. For a binding figure, confirm the specific cell against Appendix B of IRS Publication 590-B.</p>
-    <div style="margin-top:16px;padding:14px 18px;background:#FFFBEB;border:1px solid #FCD34D;border-radius:6px;">
-      <p style="margin-bottom:8px;font-weight:600;color:#92400E;">Aggregation, and what this tool does not decide for you</p>
+    <div class="disclaimer-sub">
+      <p style="margin-bottom:8px;font-weight:700;">Aggregation, and what this tool does not decide for you</p>
       <p style="margin-bottom:8px;"><strong>Aggregation.</strong> An RMD is computed separately for every account. IRA RMDs (and separately, 403(b) RMDs) may then be totalled and taken from any one account of that type. RMDs from 401(k), governmental 457(b) and other qualified plans may <em>not</em> be aggregated — each plan must pay its own. Inherited accounts may only be aggregated with other inherited accounts from the same decedent.</p>
       <p style="margin-bottom:8px;"><strong>Not modelled here.</strong> QDRO alternate-payee accounts (the alternate payee's own RMD generally follows the participant's rules until the account is segregated); successor-beneficiary schedules after the death of a beneficiary mid-payout; rollovers, in-plan Roth conversions and mid-year transfers that change the prior year-end balance; qualifying longevity annuity contracts (QLACs) and annuitised balances under Reg. §1.401(a)(9)-6; and plan-specific documentary limits. Each of these is flagged in the notes where it may be relevant.</p>
       <p style="margin-bottom:0;"><strong>Correcting a shortfall.</strong> A missed RMD carries a 25% excise tax under IRC §4974, reduced to 10% if corrected within the correction window. File Form 5329 and request a waiver where reasonable cause applies. Plan-level failures may also be corrected under EPCRS.</p>
     </div>
-      <p style="margin-bottom:0;font-size:12px;color:#A16207;">By using this calculator, you acknowledge and accept these terms. If you do not agree, do not use this tool.</p>
+      <p style="margin-bottom:0;margin-top:12px;font-size:12px;opacity:0.85;">By using this calculator, you acknowledge and accept these terms. If you do not agree, do not use this tool.</p>
     </div>
   </div>
 </main>
@@ -1041,7 +1346,7 @@ A <strong>sole surviving spouse recalculates</strong> &mdash; looking up Table I
       This calculator runs entirely in your browser. Nothing you enter is transmitted, logged or stored on any server.
     </div>
   </div>
-  <div class="inner" style="margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.15);font-size:12px;color:#8FA5BF;">
+  <div class="inner foot-bottom">
     <div>&copy; <span id="ftYear"></span> RMD Calculator. Estimates only &mdash; not legal or tax advice.</div>
     <div>Built to IRC &sect;401(a)(9), Reg. &sect;1.401(a)(9)-5 and -9, and the final regulations of 19 July 2024.</div>
   </div>
@@ -1059,6 +1364,7 @@ A <strong>sole surviving spouse recalculates</strong> &mdash; looking up Table I
 
 /* ---------- utilities ---------- */
 function fmt(n){return Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function showErr(id,msg){var el=document.getElementById(id);if(!el)return;if(msg){el.textContent=msg;el.classList.remove("hidden");el.scrollIntoView({behavior:"smooth",block:"nearest"})}else{el.textContent="";el.classList.add("hidden")}}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
 /* Parse an <input type=date> value as a LOCAL date. new Date("2026-01-01")
    is parsed as UTC and shifts to the previous day west of Greenwich, which
@@ -1287,33 +1593,40 @@ function atRefresh(){
   } else ti.innerHTML="Using <strong>Uniform Lifetime Table (Table III)</strong>";
   /* RBD badge */
   var ri=document.getElementById("atRbdInfo"),wb=document.getElementById("atWarn"),warns=[];
+  var rothExempt=s.isRothIra||s.isDesigRoth;
   if(s.dob){
     var aa=s.appAge,txt="<strong>Applicable age:</strong> "+aa+" (born "+usd(s.dob)+")";
-    txt+=" &middot; <strong>Reaches applicable age in:</strong> "+s.attainYear;
-    if(s.firstYear===null){txt+=" &middot; <strong>Still working &mdash; RBD not yet fixed</strong>"}
-    else{txt+=" &middot; <strong>First distribution year:</strong> "+s.firstYear+" &middot; <strong>RBD:</strong> "+usd(s.rbd)}
+    if(rothExempt){
+      txt+=" &middot; <strong>No lifetime RMD required"+(s.isDesigRoth?" (2024+)":"")+"</strong>";
+    }else{
+      txt+=" &middot; <strong>Reaches applicable age in:</strong> "+s.attainYear;
+      if(s.firstYear===null){txt+=" &middot; <strong>Still working &mdash; RBD not yet fixed</strong>"}
+      else{txt+=" &middot; <strong>First distribution year:</strong> "+s.firstYear+" &middot; <strong>RBD:</strong> "+usd(s.rbd)}
+    }
     ri.innerHTML=txt;ri.classList.remove("hidden");
   } else ri.classList.add("hidden");
-  document.getElementById("atFirstRmdYear").value=s.dob?(s.firstYear===null?"None yet — still working":s.firstYear):"—";
-  document.getElementById("atRbdDate").value=s.rbd?usd(s.rbd):"—";
+  document.getElementById("atFirstRmdYear").value=rothExempt?"None — no lifetime RMD":(s.dob?(s.firstYear===null?"None yet — still working":s.firstYear):"—");
+  document.getElementById("atRbdDate").value=rothExempt?"N/A":(s.rbd?usd(s.rbd):"—");
   /* warnings */
   if(s.isRothIra)warns.push("<strong>Roth IRA:</strong> no lifetime RMD is ever required for the owner. Amounts below are informational only.");
-  if(s.isDesigRoth)warns.push("<strong>Designated Roth account:</strong> under SECURE 2.0 sec. 325, no pre-death RMD is required for 2024 and later years. RMDs were still required for 2023 and earlier.");
-  if(!s.isEmployerPlan&&s.status!=="terminated")warns.push("<strong>No still-working exception:</strong> IRAs, SEP and SIMPLE IRAs must begin at the applicable age regardless of employment status.");
-  if(s.status==="active-5"&&s.isEmployerPlan)warns.push("<strong>5% owner:</strong> the still-working exception is not available. Ownership is tested for the plan year ending in the calendar year the participant reaches the applicable age.");
-  if(s.status==="active-non5"&&s.isEmployerPlan&&s.sw&&s.dob&&s.attainYear<=thisYear)warns.push("<strong>Still-working exception in effect:</strong> no RMD is due while employed. The first distribution year becomes the year of retirement.");
-  if(s.firstYear!==null&&s.rbd)warns.push("<strong>April 1 rule:</strong> the "+s.firstYear+" RMD may be deferred to "+usd(s.rbd)+". Doing so means two RMDs fall in "+(s.firstYear+1)+" &mdash; the deferred "+s.firstYear+" amount and the "+(s.firstYear+1)+" amount due by Dec 31, "+(s.firstYear+1)+".");
+  if(s.isDesigRoth)warns.push("<strong>Designated Roth account:</strong> under SECURE 2.0 sec. 325, no pre-death RMD is required for 2024 and later years. RMDs were still required for 2023 and earlier, and designated Roth distributions do not count toward pre-tax plan RMDs.");
+  if(!rothExempt&&!s.isEmployerPlan&&s.status!=="terminated")warns.push("<strong>No still-working exception:</strong> IRAs, SEP and SIMPLE IRAs must begin at the applicable age regardless of employment status.");
+  if(!rothExempt&&s.status==="active-5"&&s.isEmployerPlan)warns.push("<strong>5% owner:</strong> the still-working exception is not available. Ownership is tested for the plan year ending in the calendar year the participant reaches the applicable age.");
+  if(!rothExempt&&s.status==="active-non5"&&s.isEmployerPlan&&s.sw&&s.dob&&s.attainYear<=thisYear)warns.push("<strong>Still-working exception in effect:</strong> no RMD is due while employed. The first distribution year becomes the year of retirement.");
+  if(!rothExempt&&s.firstYear!==null&&s.rbd)warns.push("<strong>April 1 rule:</strong> the "+s.firstYear+" RMD may be deferred to "+usd(s.rbd)+". Doing so means two RMDs fall in "+(s.firstYear+1)+" &mdash; the deferred "+s.firstYear+" amount and the "+(s.firstYear+1)+" amount due by Dec 31, "+(s.firstYear+1)+".");
   if(warns.length){wb.innerHTML=warns.map(function(w){return "<div>"+w+"</div>"}).join("");wb.classList.remove("hidden")}else wb.classList.add("hidden");
 }
 
 function atCalc(){
+  showErr("atErr","");
   document.getElementById("atResults").classList.add("hidden");
   var s=atState();
-  if(!atV("atDob")){alert("Enter the participant's date of birth.");return false}
-  if(!s.dob){alert("The date of birth is not a valid date. Use MM/DD/YYYY \u2014 for example 06/15/1953.");return false}
-  if(atV("atSepDate")&&!s.sep){alert("The separation date is not a valid date. Use MM/DD/YYYY.");return false}
-  if(atV("atSpouseDob")&&!s.spouseDob){alert("The spouse's date of birth is not a valid date. Use MM/DD/YYYY.");return false}
-  var years=atGetYears();if(!years.length){alert("Add at least one year.");return false}
+  if(!atV("atDob")){showErr("atErr","Enter the participant's date of birth.");return false}
+  if(!s.dob){showErr("atErr","The date of birth is not a valid date. Use MM/DD/YYYY \u2014 for example 06/15/1953.");return false}
+  if(atV("atSepDate")&&!s.sep){showErr("atErr","The separation date is not a valid date. Use MM/DD/YYYY.");return false}
+  if(atV("atSpouseDob")&&!s.spouseDob){showErr("atErr","The spouse's date of birth is not a valid date. Use MM/DD/YYYY.");return false}
+  var years=atGetYears();if(!years.length){showErr("atErr","Add at least one year.");return false}
+  for(var vi=0;vi<years.length;vi++){if(years[vi].bal<0||years[vi].taken<0){showErr("atErr","Balances and distributed amounts cannot be negative (check year "+years[vi].year+").");return false}}
   atRefresh();
   var c=document.getElementById("atResultsContainer");c.innerHTML="";
   var gt=0,gRemain=0,rows=[];
@@ -1364,7 +1677,7 @@ function atCalc(){
   var tableLine="";
   if(usedJoint&&usedUniform)tableLine="<strong>Tables used:</strong> Uniform Lifetime (Table III), Reg. &sect;1.401(a)(9)-9(c) &mdash; and, in years the spouse is more than 10 years younger and sole beneficiary, Joint Life &amp; Last Survivor (Table II), Reg. &sect;1.401(a)(9)-9(d).";
   else if(usedJoint)tableLine="<strong>Table used:</strong> Joint Life &amp; Last Survivor (Table II), Reg. &sect;1.401(a)(9)-9(d) &mdash; the spouse is more than 10 years younger and the sole beneficiary for the entire year.";
-  else if(usedUniform)tableLine="<strong>Table used:</strong> Uniform Lifetime (Table III), Reg. &sect;1.401(a)(9)-9(c) &mdash; the default table for a living participant's own RMD, regardless of who the beneficiary is, except the Table II case above.";
+  else if(usedUniform)tableLine="<strong>Table used:</strong> Uniform Lifetime (Table III), Reg. &sect;1.401(a)(9)-9(c) &mdash; the default table for a living participant's own RMD, unless the sole primary beneficiary for the entire year is a spouse more than 10 years younger (Table II).";
   var citeExtra=[];
   if(s.isRothIra)citeExtra.push("Roth IRAs owe no lifetime RMD under IRC &sect;408A(c)(5).");
   if(s.isDesigRoth)citeExtra.push("Designated Roth accounts (401(k)/403(b)) owe no lifetime RMD for 2024 and later &mdash; SECURE 2.0 sec. 325, amending IRC &sect;402A(c)(5).");
@@ -1374,7 +1687,7 @@ function atCalc(){
     +" &middot; <strong>Applicable age:</strong> "+s.appAge+" (SECURE 2.0 sec. 107, IRC &sect;401(a)(9)(C)(v))"
     +" &middot; <strong>First distribution year:</strong> "+(s.firstYear===null?"none yet":s.firstYear)
     +" &middot; <strong>RBD:</strong> "+(s.rbd?usd(s.rbd):"not yet fixed")+" (IRC &sect;401(a)(9)(C))"
-    +"<hr style='border:none;border-top:1px solid #BDD7EE;margin:10px 0'>"
+    +"<hr style='border:none;border-top:1px solid var(--accent-border);margin:10px 0'>"
     +"<div style='margin-top:6px'>"+formulaLine+"</div>"
     +(tableLine?"<div style='margin-top:6px'>"+tableLine+"</div>":"")
     +citeExtra.map(function(e){return "<div style='margin-top:6px'>"+e+"</div>"}).join("");
@@ -1385,7 +1698,22 @@ function atCalc(){
   setTimeout(function(){document.getElementById("atResults").scrollIntoView({behavior:"smooth",block:"start"})},100);
   return true;
 }
-function atReset(){document.getElementById("atResults").classList.add("hidden");var tb=document.getElementById("atYearRows");while(tb.firstChild)tb.removeChild(tb.firstChild);atYrCnt=0;atAddYear(new Date().getFullYear(),"","");window.scrollTo({top:0,behavior:"smooth"})}
+function atReset(){
+  showErr("atErr","");
+  document.getElementById("atResults").classList.add("hidden");
+  document.getElementById("atAcctType").selectedIndex=0;
+  document.getElementById("atName").value="";
+  document.getElementById("atStatus").selectedIndex=0;
+  document.getElementById("atDob").value="";document.getElementById("atDob").classList.remove("bad-date");
+  document.getElementById("atSepDate").value="";document.getElementById("atSepDate").classList.remove("bad-date");
+  document.getElementById("atPlanSw").checked=true;
+  document.getElementById("atMarital").selectedIndex=0;
+  document.getElementById("atSpouseDob").value="";document.getElementById("atSpouseDob").classList.remove("bad-date");
+  document.getElementById("atSoleBen").checked=false;
+  var tb=document.getElementById("atYearRows");while(tb.firstChild)tb.removeChild(tb.firstChild);atYrCnt=0;
+  atAddYear(new Date().getFullYear(),"","");
+  atRefresh();window.scrollTo({top:0,behavior:"smooth"});
+}
 
 /* ============================================================
    TAB 2 — DECEASED PARTICIPANTS
@@ -1401,7 +1729,7 @@ var BEN_OPTS='<optgroup label="Individuals">'
  +'<option value="trust-conduit-spouse">Conduit trust for the spouse</option>'
  +'<option value="trust-conduit-child">Conduit trust for a child</option>'
  +'<option value="trust-conduit">Conduit trust for another individual</option>'
- +'<option value="trust-accum">Accumulation trust (see-through)</option>'
+ +'<option value="trust-accum">Accumulation trust (see-through / AMBT)</option>'
  +'<option value="trust-nonsee">Non-see-through trust</option>'
  +'</optgroup><optgroup label="Non-persons">'
  +'<option value="estate">Estate</option>'
@@ -1413,7 +1741,7 @@ function dcAddBen(n,d,t,p){
   var i=dcBenCnt,tb=document.getElementById("dcBenRows"),tr=document.createElement("tr");tr.id="dc_ben_"+i;
   tr.innerHTML='<td><input type="text" id="dcbn_'+i+'" placeholder="Name" value="'+esc(n)+'" onchange="dcRefresh()"></td>'
    +'<td><input type="text" class="dateint" inputmode="numeric" autocomplete="off" placeholder="MM/DD/YYYY" maxlength="10" id="dcbd_'+i+'" value="'+esc(toMDY(d))+'" oninput="dateMask(this)" onchange="dcRefresh()"></td>'
-   +'<td class="field-select"><select id="dcty_'+i+'" onchange="dcRefresh()">'+BEN_OPTS+'</select></td>'
+   +'<td><div class="field-select"><select id="dcty_'+i+'" onchange="dcRefresh()">'+BEN_OPTS+'</select></div></td>'
    +'<td style="text-align:center"><input type="checkbox" id="dcdis_'+i+'" onchange="dcRefresh()"></td>'
    +'<td style="text-align:center"><input type="checkbox" id="dcci_'+i+'" onchange="dcRefresh()"></td>'
    +'<td><input type="number" id="dcpc_'+i+'" class="num-input" min="0" max="100" step="0.01" value="'+(p||"")+'" placeholder="%" onchange="dcRefresh()"></td>'
@@ -1430,7 +1758,7 @@ function dcReIdxB(){
   for(var k=0;k<v.length;k++){dcAddBen(v[k][0],v[k][1],v[k][2],v[k][3]);document.getElementById("dcdis_"+k).checked=v[k][4];document.getElementById("dcci_"+k).checked=v[k][5]}
   dcRefresh();
 }
-function dcGetBens(){var b=[];for(var i=0;i<dcBenCnt;i++){if(!document.getElementById("dc_ben_"+i))continue;b.push({idx:i,name:(dV("dcbn_"+i)||"").trim(),dob:pd(dV("dcbd_"+i)),type:dV("dcty_"+i),pct:parseFloat(dV("dcpc_"+i))||0,dis:dC("dcdis_"+i),ci:dC("dcci_"+i)})}return b}
+function dcGetBens(){var b=[];for(var i=0;i<dcBenCnt;i++){if(!document.getElementById("dc_ben_"+i))continue;var rawName=(dV("dcbn_"+i)||"").trim(),dobVal=dV("dcbd_"+i),pctVal=parseFloat(dV("dcpc_"+i))||0,disVal=dC("dcdis_"+i),ciVal=dC("dcci_"+i),active=!!(rawName||dobVal||pctVal>0||disVal||ciVal);b.push({idx:i,name:rawName||(active?"Beneficiary "+(i+1):""),rawName:rawName,active:active,dob:pd(dobVal),type:dV("dcty_"+i),pct:pctVal,dis:disVal,ci:ciVal})}return b}
 function dcAddYear(y,b){var i=dcYrCnt,tb=document.getElementById("dcYearRows"),tr=document.createElement("tr");tr.id="dc_yr_"+i;tr.innerHTML='<td><input type="number" id="dcy_'+i+'" class="year-input" min="1990" max="2100" step="1" value="'+(y||"")+'" placeholder="e.g. 2026"></td><td><input type="number" id="dcb_'+i+'" step="0.01" min="0" value="'+(b||"")+'" placeholder="e.g. 500000"></td><td class="actions-col"><button class="btn-danger-sm" onclick="dcRemYear('+i+')">&#10005;</button></td>';tb.appendChild(tr);dcYrCnt++}
 function dcRemYear(i){var e=document.getElementById("dc_yr_"+i);if(e)e.remove();dcReIdxY()}
 function dcReIdxY(){var tb=document.getElementById("dcYearRows"),rows=tb.children,v=[];for(var r=0;r<rows.length;r++){var oi=rows[r].id.replace("dc_yr_","");v.push([dV("dcy_"+oi),dV("dcb_"+oi)])}while(tb.firstChild)tb.removeChild(tb.firstChild);dcYrCnt=0;for(var k=0;k<v.length;k++)dcAddYear(v[k][0],v[k][1])}
@@ -1442,11 +1770,12 @@ function addYears(d,n){var x=new Date(d.getTime());x.setFullYear(x.getFullYear()
 function dcState(){
   var dob=pd(dV("dcDob")),dod=pd(dV("dcDod")),acct=dV("dcAcctType"),status=dV("dcStatus");
   var dy=dod?dod.getFullYear():null;
-  var isRothIra=acct==="roth-ira",isDesigRoth=acct==="roth401k";
+  var isRothIra=acct==="roth-ira",isDesigRoth=acct==="roth401k",rothAll=dC("dcRothAll");
   /* A Roth IRA owner has no RBD, so death is always "before the RBD".
-     A designated Roth account has no lifetime RMD for 2024+, so the same
-     applies to deaths from 2024 onward. */
-  var noRbd=isRothIra||(isDesigRoth&&dy!==null&&dy>=2024);
+     Under the July 2024 final regs, a designated Roth employer-plan owner
+     is deemed to die before the RBD only if 100% of their plan balance is
+     in a designated Roth account (deaths 2024+). */
+  var noRbd=isRothIra||(isDesigRoth&&dy!==null&&dy>=2024&&rothAll);
   /* The still-working exception can only extend the RBD where the participant
      was an active, non-5%-owner employee of the plan sponsor at death. The
      date of death is NOT a separation date for a participant who had already
@@ -1467,7 +1796,8 @@ function dcState(){
     ownerFirstYear:fy,rbd:rbd,onAfter:onAfter,
     ownerAgeDeathYear:(dob&&dy!==null)?dy-dob.getFullYear():null,
     preSecure:dy!==null&&dy<=2019,
-    sepAcct:dC("dcSepAcct"),edbTenYr:dC("dcEdbTenYr"),
+    sepAcct:dC("dcSepAcct"),edbTenYr:dC("dcEdbTenYr"),rothAll:rothAll,isDesigRoth:isDesigRoth,
+    spouse327:dC("dcSpouse327"),
     bens:allBens,namedCount:named.length
   };
 }
@@ -1575,12 +1905,22 @@ function buildRegime(g,s){
 
   /* EDB, or any designated beneficiary of a pre-2020 (pre-SECURE) death */
   if(g.kind==="spouse"&&g.soleSpouse){
-    var startY=Math.max(dy+1,s.attainYear||dy+1);
-    if(!s.onAfter&&dy>=2024){
+    var startY=s.onAfter?(dy+1):Math.max(dy+1,s.attainYear||dy+1);
+    var can327=s.spouse327&&startY>=2024;
+    if(can327&&!s.onAfter){
       R.mode="spouse-327";R.annual=true;R.startYear=startY;R.deadlineYear=null;
-      R.factorFn=function(y){return tblUniform(attAge(leDob,y))};
-      R.desc="Surviving spouse as sole beneficiary, death <strong>before</strong> the RBD &rarr; SECURE 2.0 sec. 327 election (the default for plan accounts from 2024). The spouse is treated as the participant: distributions need not begin until "+startY+", the year the participant would have reached age "+s.appAge+", and are calculated from the <strong>Uniform Lifetime Table</strong> on the spouse's attained age, recalculated annually.";
-      R.notes.push("Alternative: the spouse may instead roll the account over or treat an inherited IRA as their own, which restarts the ordinary owner rules.");
+      R.factorFn=function(y){var sa=attAge(leDob,y);return sa<70?Math.max(tblSingle(sa),tblUniform(70)):tblUniform(sa)};
+      R.desc="Surviving spouse as sole beneficiary, death <strong>before</strong> the RBD &rarr; SECURE 2.0 sec. 327 election (automatic for employer plans from 2024; elective for IRAs). Distributions need not begin until "+startY+", the year the participant would have reached age "+s.appAge+", and are calculated from the <strong>Uniform Lifetime Table</strong> on the spouse's attained age, recalculated annually.";
+      R.notes.push("Under the July 2024 proposed regulations, if the surviving spouse dies after RMDs begin under sec. 327, their subsequent beneficiaries are treated as Non-Eligible Designated Beneficiaries (10-year rule + annual RMDs, no stretch).");
+      R.notes.push("Alternative: the spouse may roll the account over or treat an inherited IRA as their own (note: rolling over after using the 10-year rule past RMD age triggers hypothetical RMDs).");
+      return R;
+    }
+    if(can327&&s.onAfter){
+      R.mode="spouse-327-post";R.annual=true;R.startYear=dy+1;R.deadlineYear=null;
+      R.factorFn=function(y){var sa=attAge(leDob,y),u=sa<70?Math.max(tblSingle(sa),tblUniform(70)):tblUniform(sa);return Math.max(u,ghost(y))};
+      R.desc="Surviving spouse as sole beneficiary, death <strong>on or after</strong> the RBD &rarr; SECURE 2.0 sec. 327 election (July 2024 proposed regulations). Uses the greater of the <strong>Uniform Lifetime Table</strong> on the spouse's attained age (recalculated annually) or the deceased participant's remaining Table I life expectancy (reduced by one each year).";
+      R.notes.push("Under the July 2024 proposed regulations, if the surviving spouse dies after RMDs begin under sec. 327, their subsequent beneficiaries are treated as Non-Eligible Designated Beneficiaries (10-year rule + annual RMDs, no stretch).");
+      R.notes.push("Alternative: the spouse may roll the account over or treat an inherited IRA as their own.");
       return R;
     }
     if(!s.onAfter){
@@ -1617,6 +1957,7 @@ function buildRegime(g,s){
 /* ---------- live refresh ---------- */
 function dcRefresh(){
   var s=dcState(),ri=document.getElementById("dcRbdInfo"),wb=document.getElementById("dcWarn"),warns=[];
+  document.getElementById("dcRothAllField").classList.toggle("hidden",!s.isDesigRoth);
   var t=0;for(var i=0;i<s.bens.length;i++)t+=s.bens[i].pct;
   var pe=document.getElementById("dcPctSum");pe.textContent=t.toFixed(2).replace(/\.00$/,"")+"%";pe.className=Math.abs(t-100)<0.01?"ok":"bad";
   if(s.dob&&s.dod){
@@ -1628,15 +1969,16 @@ function dcRefresh(){
   document.getElementById("dcFirstRmdYear").value=s.dy!==null?(s.dy+1):"—";
   var yod="—";
   if(s.dob&&s.dod){
-    if(s.onAfter)yod="Yes — the participant's own "+s.dy+" RMD must be paid to the beneficiaries";
-    else if(s.ownerFirstYear!==null&&s.dy>=s.ownerFirstYear)yod="Possibly — check whether the "+s.dy+" RMD was satisfied before death";
-    else yod="No — the participant had not reached the RBD";
+    if(s.noRbd)yod="No — no lifetime RMD applied to this Roth account";
+    else if(s.onAfter)yod="Yes — the participant's own "+s.dy+" RMD (to the extent unpaid) must be distributed to the beneficiaries";
+    else yod="No — death occurred before the participant's Required Beginning Date";
   }
-  document.getElementById("dcYodRmd").value=yod;
+  document.getElementById("dcYodRmd").textContent=yod;
   if(s.dod&&s.dob&&s.dod<s.dob)warns.push("<strong>Check the dates:</strong> the date of death precedes the date of birth.");
   if(s.preSecure)warns.push("<strong>Pre-SECURE death ("+s.dy+"):</strong> the SECURE Act 10-year rule does not apply. A designated beneficiary keeps full life-expectancy 'stretch' treatment, redetermined under the 2022 tables.");
   if(s.dy!==null&&s.dy>=2020&&s.dy<=2021&&s.status!=="terminated")warns.push("For governmental and collectively bargained plans the SECURE Act changes apply to deaths after 31 Dec 2021 rather than 2019.");
-  if(s.noRbd)warns.push("<strong>"+(s.acct==="roth-ira"?"Roth IRA":"Designated Roth account")+":</strong> no lifetime RMD applied, so the participant is always treated as having died <em>before</em> the RBD. Beneficiaries take no annual RMD under the 10-year rule.");
+  if(s.noRbd)warns.push("<strong>"+(s.acct==="roth-ira"?"Roth IRA":"Designated Roth account (100% Roth plan balance)")+":</strong> no lifetime RMD applied, so the participant is treated as having died <em>before</em> the RBD. Beneficiaries take no annual RMD under the 10-year rule.");
+  else if(s.isDesigRoth&&s.dy!==null&&s.dy>=2024&&!s.rothAll)warns.push("<strong>Mixed pre-tax and Designated Roth plan balance:</strong> under the July 2024 final regulations, pre-RBD treatment applies only when 100% of the participant's interest in the plan is in a designated Roth account. Because pre-tax funds remain in the plan, the participant's actual RBD status governs.");
   if(!s.sepAcct&&s.bens.length>1)warns.push("<strong>Separate accounts not established:</strong> every beneficiary is measured by the oldest beneficiary's life expectancy and by the least favourable class present. Establishing separate accounts by Dec 31, "+(s.dy!==null?s.dy+1:"the year after death")+" lets each beneficiary use their own rule.");
   var cb=document.getElementById("dcBenClass"),html="";
   if(s.bens.length){
@@ -1651,18 +1993,20 @@ function dcRefresh(){
 
 /* ---------- calculate ---------- */
 function dcCalc(){
+  showErr("dcErr","");
   document.getElementById("dcResults").classList.add("hidden");
   var s=dcState();
-  if(!dV("dcDob")||!dV("dcDod")){alert("Enter the owner's date of birth and date of death.");return false}
-  if(!s.dob||!s.dod){alert("The date of birth or date of death is not a valid date. Use MM/DD/YYYY \u2014 for example 03/01/1950.");return false}
+  if(!dV("dcDob")||!dV("dcDod")){showErr("dcErr","Enter the owner's date of birth and date of death.");return false}
+  if(!s.dob||!s.dod){showErr("dcErr","The date of birth or date of death is not a valid date. Use MM/DD/YYYY \u2014 for example 03/01/1950.");return false}
   var bens=s.bens.filter(function(b){return b.name});
-  if(!bens.length){alert("Add at least one beneficiary.");return false}
+  if(!bens.length){showErr("dcErr","Add at least one beneficiary.");return false}
   var tp=0;for(var i=0;i<bens.length;i++)tp+=bens[i].pct;
-  if(Math.abs(tp-100)>0.01){alert("Beneficiary percentages must total 100%. Currently "+tp+"%.");return false}
+  if(Math.abs(tp-100)>0.01){showErr("dcErr","Beneficiary percentages must total 100%. Currently "+tp+"%.");return false}
   for(i=0;i<bens.length;i++){var bb=bens[i];
     var needsDob=bb.type!=="estate"&&bb.type!=="charity"&&bb.type!=="trust-nonsee";
-    if(needsDob&&!bb.dob){alert("Enter a valid date of birth for "+bb.name+" in MM/DD/YYYY format (for a trust, use the oldest countable underlying beneficiary).");return false}}
-  var years=dcGetYears();if(!years.length){alert("Add at least one year.");return false}
+    if(needsDob&&!bb.dob){showErr("dcErr","Enter a valid date of birth for "+bb.name+" in MM/DD/YYYY format (for a trust, use the oldest countable underlying beneficiary).");return false}}
+  var years=dcGetYears();if(!years.length){showErr("dcErr","Add at least one year.");return false}
+  for(i=0;i<years.length;i++){if(years[i].bal<0){showErr("dcErr","Account balances cannot be negative (check year "+years[i].year+").");return false}}
   dcRefresh();
   var groups=dcGroups(s).map(function(g){return {g:g,R:buildRegime(g,s)}});
   var c=document.getElementById("dcResultsContainer");c.innerHTML="";
@@ -1686,16 +2030,17 @@ function dcCalc(){
         factor=R.factorFn(y);
         if(factor===null||factor<=1){req=share;note="Life expectancy is exhausted — the remaining balance must be distributed in full."}
         else req=share>0?share/factor:0;
-        if(R.reliefYears&&R.reliefYears.indexOf(y)>=0){note="Annual RMD under the 10-year rule was waived for "+y+" by IRS Notices 2022-53, 2023-54 and 2024-35 — no penalty and no make-up required. Shown for reference; enforcement begins with 2025.";}
+        if((R.mode==="spouse-327"||R.mode==="spouse-327-post")&&G.leDob&&attAge(G.leDob,y)<70){note="Surviving spouse attained age "+attAge(G.leDob,y)+" is under 70; IRS Uniform Lifetime Table (Table III) starts at age 72. Confirm the extended Table II (age, age - 10) diagonal factor in IRS Pub. 590-B Appendix B or consider a spousal rollover.";}
+        if(R.reliefYears&&R.reliefYears.indexOf(y)>=0){var refAmt=req;req=0;note="Annual RMD under the 10-year rule was waived for "+y+" by IRS Notices 2022-53, 2023-54 and 2024-35 — no penalty and no make-up required (reference unwaived amount: $"+fmt(refAmt)+"). Excluded from totals; enforcement begins with 2025.";}
       }
       yearTotal+=req;
       var tl=G.members.map(function(m){return m.name}).join(", ");
       rowsHtml+='<tr><td>'+esc(G.cls==="NDB"?"All beneficiaries":tl)+'</td><td style="text-align:left">'+esc(G.label)+'</td><td>'+(factor?factor.toFixed(1):"—")+'</td><td>$'+fmt(req)+'</td></tr>';
       for(var mi=0;mi<G.members.length;mi++){var m=G.members[mi];
         var mshare=s.sepAcct?req:req*(m.pct/100);
-        if(G.members.length>1||!s.sepAcct)rowsHtml+='<tr><td style="padding-left:28px;color:#6B7280">&mdash; '+esc(m.name)+'</td><td style="text-align:left;color:#6B7280">'+m.pct+'%</td><td></td><td style="color:#6B7280">$'+fmt(mshare)+'</td></tr>';
+        if(G.members.length>1||!s.sepAcct)rowsHtml+='<tr><td style="padding-left:28px;color:var(--text-muted)">&mdash; '+esc(m.name)+'</td><td style="text-align:left;color:var(--text-muted)">'+m.pct+'%</td><td></td><td style="color:var(--text-muted)">$'+fmt(mshare)+'</td></tr>';
       }
-      if(note)notesHtml+='<div style="padding:6px 16px;font-size:12px;color:#6B7280;">'+(groups.length>1?"<strong>"+esc(tl)+":</strong> ":"")+note+'</div>';
+      if(note)notesHtml+='<div style="padding:6px 16px;font-size:12px;color:var(--text-muted);">'+(groups.length>1?"<strong>"+esc(tl)+":</strong> ":"")+note+'</div>';
     }
     gt+=yearTotal;
     var grp=document.createElement("div");grp.className="yr-group";
@@ -1707,13 +2052,13 @@ function dcCalc(){
     det.innerHTML='<table class="dtbl"><thead><tr><th>Beneficiary</th><th style="text-align:left">Treatment</th><th>Factor</th><th>Required</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>'+notesHtml;
     grp.appendChild(det);c.appendChild(grp);
   }
-  var summary=groups.map(function(x){return x.R.desc}).join("<hr style='border:none;border-top:1px solid #BDD7EE;margin:10px 0'>");
+  var summary=groups.map(function(x){return x.R.desc}).join("<hr style='border:none;border-top:1px solid var(--accent-border);margin:10px 0'>");
   var extra=[];
-  if(s.onAfter)extra.push("<strong>Year-of-death RMD:</strong> the participant's own RMD for "+s.dy+", to the extent not taken before death, must be distributed to the beneficiaries. The final regulations automatically waive the excise tax if it is taken by the beneficiary's tax filing deadline for "+(s.dy+1)+".");
+  if(s.onAfter)extra.push("<strong>Year-of-death RMD:</strong> the participant's own RMD for "+s.dy+", to the extent not taken before death, must be distributed to the beneficiaries (in any proportion they choose for a single account). The final regulations automatically waive the excise tax if it is taken by the later of Dec 31, "+(s.dy+1)+" or the beneficiary's tax filing deadline (including extensions) for "+(s.dy+1)+".");
   extra.push("<strong>Beneficiary determination date:</strong> beneficiaries are fixed as of Sep 30, "+(s.dy+1)+". A qualified disclaimer made within 9 months of death, or a full cash-out of a beneficiary's share before that date, removes that beneficiary from the calculation.");
   extra.push("<strong>Excise tax:</strong> a missed RMD carries a 25% excise tax under IRC 4974, reduced to 10% if corrected within the correction window. Report on Form 5329.");
   groups.forEach(function(x){x.R.notes.forEach(function(n){extra.push(n)})});
-  document.getElementById("dcRulesSummary").innerHTML=summary+"<hr style='border:none;border-top:1px solid #BDD7EE;margin:10px 0'>"+extra.map(function(e){return "<div style='margin-top:6px'>"+e+"</div>"}).join("");
+  document.getElementById("dcRulesSummary").innerHTML=summary+"<hr style='border:none;border-top:1px solid var(--accent-border);margin:10px 0'>"+extra.map(function(e){return "<div style='margin-top:6px'>"+e+"</div>"}).join("");
   var dls=groups.map(function(x){return x.R.deadlineYear}).filter(function(v){return v});
   document.getElementById("dcResultsSummary").textContent="Total required over "+years.length+" year(s): $"+fmt(gt)
     +"  |  Beneficiaries: "+bens.length+(s.sepAcct?" (separate accounts)":" (shared account)")
@@ -1724,7 +2069,18 @@ function dcCalc(){
   return true;
 }
 function dcReset(){
+  showErr("dcErr","");
   document.getElementById("dcResults").classList.add("hidden");
+  document.getElementById("dcAcctType").selectedIndex=0;
+  document.getElementById("dcName").value="";
+  document.getElementById("dcDob").value="";document.getElementById("dcDob").classList.remove("bad-date");
+  document.getElementById("dcDod").value="";document.getElementById("dcDod").classList.remove("bad-date");
+  document.getElementById("dcStatus").selectedIndex=0;
+  document.getElementById("dcRbdStatus").selectedIndex=0;
+  document.getElementById("dcSepAcct").checked=false;
+  document.getElementById("dcEdbTenYr").checked=false;
+  document.getElementById("dcRothAll").checked=true;
+  document.getElementById("dcSpouse327").checked=true;
   var bt=document.getElementById("dcBenRows");while(bt.firstChild)bt.removeChild(bt.firstChild);dcBenCnt=0;
   var yt=document.getElementById("dcYearRows");while(yt.firstChild)yt.removeChild(yt.firstChild);dcYrCnt=0;
   dcAddBen("","","",""); dcAddYear(new Date().getFullYear(),"");
@@ -1741,13 +2097,13 @@ function rptShell(title,meta,body,tail){
    +'th{background:#EEF2F7;padding:8px 10px;text-align:left;border-bottom:2px solid #E3E8EF;font-weight:600}'
    +'td{padding:7px 10px;border-bottom:1px solid #E3E8EF;text-align:right}td:first-child{text-align:left}'
    +'.meta{font-size:13px;color:#4B5563;margin:4px 0}.rule{font-size:12px;color:#374151;background:#F6F8FB;border-left:3px solid #1A5CA8;padding:10px 14px;margin:12px 0}'
-   +'.footer{margin-top:30px;padding-top:12px;border-top:1px solid #E3E8EF;font-size:11px;color:#9CA3AF}'
+   +'.footer{margin-top:30px;padding-top:12px;border-top:1px solid #E3E8EF;font-size:11px;color:var(--text-muted)}'
    +'</style></head><body><h1>'+title+'</h1>'+meta+body+tail
    +'<div class="footer">This report is an ESTIMATE generated by RMD Calculator from user-supplied inputs and the IRS life expectancy tables at Reg. 1.401(a)(9)-9. It is not legal or tax advice. No warranty, express or implied, is given as to accuracy or completeness. Verify every figure with a qualified tax professional before relying on it.</div></body></html>';
 }
-function openRpt(h){var w=window.open("","_blank");if(!w){alert("Allow pop-ups to generate the report.");return}w.document.write(h);w.document.close();setTimeout(function(){w.print()},500)}
+function openRpt(h,errId){var w=window.open("","_blank");if(!w){if(errId)showErr(errId,"Allow pop-ups in your browser to generate the printable report.");return}w.document.write(h);w.document.close();setTimeout(function(){w.print()},500)}
 function atGenReport(){
-  if(!window.atRows){alert("Calculate first.");return}
+  if(!window.atRows){showErr("atErr","Calculate first before generating a report.");return}
   var s=window.atS,rows=window.atRows;
   var meta='<p class="meta"><strong>Participant:</strong> '+esc(dV("atName")||"Participant")+'</p>'
    +'<p class="meta"><strong>Account:</strong> '+esc(document.getElementById("atAcctType").selectedOptions[0].text)+'</p>'
@@ -1758,13 +2114,13 @@ function atGenReport(){
   var body='<h2>RMD Schedule</h2><table><thead><tr><th>Year</th><th>Prior Y/E Balance</th><th>Age</th><th>Table</th><th>Factor</th><th>RMD</th><th>Taken</th><th>Remaining</th></tr></thead><tbody>';
   for(var i=0;i<rows.length;i++){var r=rows[i];
     body+='<tr><td>'+r.y+'</td><td>$'+fmt(r.bal)+'</td><td>'+r.pa+'</td><td>'+esc(r.skip?"—":r.tbl)+'</td><td>'+(r.factor?r.factor.toFixed(1):"—")+'</td><td>$'+fmt(r.req)+'</td><td>$'+fmt(r.taken)+'</td><td>$'+fmt(r.remain)+'</td></tr>';
-    if(r.skip||r.note)body+='<tr><td colspan="8" style="text-align:left;font-size:11px;color:#6B7280">'+esc(r.skip||r.note)+'</td></tr>';
+    if(r.skip||r.note)body+='<tr><td colspan="8" style="text-align:left;font-size:11px;color:var(--text-muted)">'+esc(r.skip||r.note)+'</td></tr>';
   }
   body+='</tbody></table><p class="meta"><strong>'+esc(document.getElementById("atResultsSummary").textContent)+'</strong></p>';
-  openRpt(rptShell("RMD Calculator Report — Active &amp; Terminated Participant",meta,body,document.getElementById("atWarn").classList.contains("hidden")?"":'<div class="rule">'+document.getElementById("atWarn").innerHTML+'</div>'));
+  openRpt(rptShell("RMD Calculator Report — Active &amp; Terminated Participant",meta,body,document.getElementById("atWarn").classList.contains("hidden")?"":'<div class="rule">'+document.getElementById("atWarn").innerHTML+'</div>'),"atErr");
 }
 function dcGenReport(){
-  if(!window.dcGroupsCache){alert("Calculate first.");return}
+  if(!window.dcGroupsCache){showErr("dcErr","Calculate first before generating a report.");return}
   var s=window.dcS;
   var meta='<p class="meta"><strong>Owner:</strong> '+esc(dV("dcName")||"Deceased owner")+'</p>'
    +'<p class="meta"><strong>Account:</strong> '+esc(document.getElementById("dcAcctType").selectedOptions[0].text)+'</p>'
@@ -1777,7 +2133,7 @@ function dcGenReport(){
   body+='</tbody></table><h2>Applicable Rules</h2><div class="rule">'+document.getElementById("dcRulesSummary").innerHTML+'</div>';
   body+='<h2>RMD Schedule</h2>'+document.getElementById("dcResultsContainer").innerHTML.replace(/class="yr-det collapsed"/g,'class="yr-det"');
   body+='<p class="meta"><strong>'+esc(document.getElementById("dcResultsSummary").textContent)+'</strong></p>';
-  openRpt(rptShell("RMD Calculator Report — Deceased Participant",meta,body,""));
+  openRpt(rptShell("RMD Calculator Report — Deceased Participant",meta,body,""),"dcErr");
 }
 
 /* ============================================================
@@ -1804,8 +2160,8 @@ function dgGetYears(){var ys=[];for(var i=0;i<dgYrCnt;i++){if(!document.getEleme
 function dgState(){
   var dob=pd(dV("dgDob")),dod=pd(dV("dgDod")),acct=dV("dgAcctType"),status=dV("dgStatus");
   var dy=dod?dod.getFullYear():null;
-  var isRothIra=acct==="roth-ira",isDesigRoth=acct==="roth401k";
-  var noRbd=isRothIra||(isDesigRoth&&dy!==null&&dy>=2024);
+  var isRothIra=acct==="roth-ira",isDesigRoth=acct==="roth401k",rothAll=dC("dgRothAll");
+  var noRbd=isRothIra||(isDesigRoth&&dy!==null&&dy>=2024&&rothAll);
   var isEmp=!!EMPLOYER_PLANS[acct];
   var base=dob?ageAttainYear(dob):null;
   var fy=base;
@@ -1816,6 +2172,7 @@ function dgState(){
   var onAfter=sel==="auto"?auto:(sel==="on-after");
   if(noRbd&&sel==="auto")onAfter=false;
   var ben=dgGetBen();
+  if(!ben.name&&(ben.dob||ben.dis||ben.ci))ben.name="Beneficiary";
   return {
     dob:dob,dod:dod,dy:dy,acct:acct,status:status,noRbd:noRbd,
     appAge:dob?applicableAge(dob):null,attainYear:dob?ageAttainYear(dob):null,
@@ -1823,7 +2180,8 @@ function dgState(){
     ownerAgeDeathYear:(dob&&dy!==null)?dy-dob.getFullYear():null,
     preSecure:dy!==null&&dy<=2019,
     /* a segregated account is, by definition, a separate account */
-    sepAcct:true,edbTenYr:dC("dgEdbTenYr"),
+    sepAcct:true,edbTenYr:dC("dgEdbTenYr"),rothAll:rothAll,isDesigRoth:isDesigRoth,
+    spouse327:dC("dgSpouse327"),
     ben:ben,bens:[ben],namedCount:ben.name?1:0
   };
 }
@@ -1837,6 +2195,7 @@ function dgGroup(s){
 
 function dgRefresh(){
   var s=dgState(),ri=document.getElementById("dgRbdInfo"),wb=document.getElementById("dgWarn"),warns=[];
+  document.getElementById("dgRothAllField").classList.toggle("hidden",!s.isDesigRoth);
   if(s.dob&&s.dod){
     var txt="<strong>Applicable age:</strong> "+s.appAge+" &middot; <strong>Died at age "+ageOn(s.dob,s.dod)+"</strong> ("+usd(s.dod)+")";
     txt+=s.noRbd?" &middot; <strong>No lifetime RMD applied to this account, so death is treated as before the RBD</strong>"
@@ -1846,15 +2205,16 @@ function dgRefresh(){
   document.getElementById("dgFirstRmdYear").value=s.dy!==null?(s.dy+1):"—";
   var yod="—";
   if(s.dob&&s.dod){
-    if(s.onAfter)yod="Yes — the participant's own "+s.dy+" RMD must be paid to the beneficiary";
-    else if(s.ownerFirstYear!==null&&s.dy>=s.ownerFirstYear)yod="Possibly — check whether the "+s.dy+" RMD was satisfied before death";
-    else yod="No — the participant had not reached the RBD";
+    if(s.noRbd)yod="No — no lifetime RMD applied to this Roth account";
+    else if(s.onAfter)yod="Yes — the participant's own "+s.dy+" RMD (to the extent unpaid) must be distributed to the beneficiary";
+    else yod="No — death occurred before the participant's Required Beginning Date";
   }
-  document.getElementById("dgYodRmd").value=yod;
+  document.getElementById("dgYodRmd").textContent=yod;
   if(s.dod&&s.dob&&s.dod<s.dob)warns.push("<strong>Check the dates:</strong> the date of death precedes the date of birth.");
   if(s.preSecure)warns.push("<strong>Pre-SECURE death ("+s.dy+"):</strong> the SECURE Act 10-year rule does not apply. A designated beneficiary keeps full life-expectancy 'stretch' treatment, redetermined under the 2022 tables.");
   if(s.dy!==null&&s.dy>=2020&&s.dy<=2021&&s.status!=="terminated")warns.push("For governmental and collectively bargained plans the SECURE Act changes apply to deaths after 31 Dec 2021 rather than 2019.");
-  if(s.noRbd)warns.push("<strong>"+(s.acct==="roth-ira"?"Roth IRA":"Designated Roth account")+":</strong> no lifetime RMD applied, so the participant is always treated as having died <em>before</em> the RBD. The beneficiary takes no annual RMD under the 10-year rule.");
+  if(s.noRbd)warns.push("<strong>"+(s.acct==="roth-ira"?"Roth IRA":"Designated Roth account (100% Roth plan balance)")+":</strong> no lifetime RMD applied, so the participant is treated as having died <em>before</em> the RBD. The beneficiary takes no annual RMD under the 10-year rule.");
+  else if(s.isDesigRoth&&s.dy!==null&&s.dy>=2024&&!s.rothAll)warns.push("<strong>Mixed pre-tax and Designated Roth plan balance:</strong> under the July 2024 final regulations, pre-RBD treatment applies only when 100% of the participant's interest in the plan is in a designated Roth account. Because pre-tax funds remain in the plan, the participant's actual RBD status governs.");
   var cb=document.getElementById("dgBenClass"),html="";
   if(s.ben.name){
     var c=classifyBen(s.ben,s);
@@ -1866,14 +2226,16 @@ function dgRefresh(){
 
 /* ---------- calculate ---------- */
 function dgCalc(){
+  showErr("dgErr","");
   document.getElementById("dgResults").classList.add("hidden");
   var s=dgState();
-  if(!dV("dgDob")||!dV("dgDod")){alert("Enter the owner's date of birth and date of death.");return false}
-  if(!s.dob||!s.dod){alert("The date of birth or date of death is not a valid date. Use MM/DD/YYYY — for example 03/01/1950.");return false}
-  if(!s.ben.name){alert("Enter the beneficiary's name.");return false}
+  if(!dV("dgDob")||!dV("dgDod")){showErr("dgErr","Enter the owner's date of birth and date of death.");return false}
+  if(!s.dob||!s.dod){showErr("dgErr","The date of birth or date of death is not a valid date. Use MM/DD/YYYY — for example 03/01/1950.");return false}
+  if(!s.ben.name)s.ben.name="Beneficiary";
   var needsDob=s.ben.type!=="estate"&&s.ben.type!=="charity"&&s.ben.type!=="trust-nonsee";
-  if(needsDob&&!s.ben.dob){alert("Enter a valid date of birth for the beneficiary in MM/DD/YYYY format (for a trust, use the oldest countable underlying beneficiary).");return false}
-  var years=dgGetYears();if(!years.length){alert("Add at least one year.");return false}
+  if(needsDob&&!s.ben.dob){showErr("dgErr","Enter a valid date of birth for the beneficiary in MM/DD/YYYY format (for a trust, use the oldest countable underlying beneficiary).");return false}
+  var years=dgGetYears();if(!years.length){showErr("dgErr","Add at least one year.");return false}
+  for(var vi=0;vi<years.length;vi++){if(years[vi].bal<0){showErr("dgErr","Account balances cannot be negative (check year "+years[vi].year+").");return false}}
   dgRefresh();
   var G=dgGroup(s),R=buildRegime(G,s);
   var c=document.getElementById("dgResultsContainer");c.innerHTML="";
@@ -1895,11 +2257,12 @@ function dgCalc(){
       factor=R.factorFn(y);
       if(factor===null||factor<=1){req=bal;note="Life expectancy is exhausted — the remaining balance must be distributed in full."}
       else req=bal>0?bal/factor:0;
-      if(R.reliefYears&&R.reliefYears.indexOf(y)>=0){note="Annual RMD under the 10-year rule was waived for "+y+" by IRS Notices 2022-53, 2023-54 and 2024-35 — no penalty and no make-up required. Shown for reference; enforcement begins with 2025.";}
+      if((R.mode==="spouse-327"||R.mode==="spouse-327-post")&&G.leDob&&attAge(G.leDob,y)<70){note="Surviving spouse attained age "+attAge(G.leDob,y)+" is under 70; IRS Uniform Lifetime Table (Table III) starts at age 72. Confirm the extended Table II (age, age - 10) diagonal factor in IRS Pub. 590-B Appendix B or consider a spousal rollover.";}
+      if(R.reliefYears&&R.reliefYears.indexOf(y)>=0){var refAmt=req;req=0;note="Annual RMD under the 10-year rule was waived for "+y+" by IRS Notices 2022-53, 2023-54 and 2024-35 — no penalty and no make-up required (reference unwaived amount: $"+fmt(refAmt)+"). Excluded from totals; enforcement begins with 2025.";}
     }
     gt+=req;
     var rowsHtml='<tr><td>'+esc(s.ben.name)+'</td><td style="text-align:left">'+esc(G.label)+'</td><td>'+(factor?factor.toFixed(1):"—")+'</td><td>$'+fmt(req)+'</td></tr>';
-    var notesHtml=note?'<div style="padding:6px 16px;font-size:12px;color:#6B7280;">'+note+'</div>':"";
+    var notesHtml=note?'<div style="padding:6px 16px;font-size:12px;color:var(--text-muted);">'+note+'</div>':"";
     var grp=document.createElement("div");grp.className="yr-group";
     var h=document.createElement("div");h.className="yr-hdr";
     h.innerHTML='<span class="tog">&#9654;</span><span class="yl">'+y+'</span><span class="yi">$'+fmt(bal)+' prior year-end</span><span class="yr">$'+fmt(req)+'</span>';
@@ -1910,11 +2273,11 @@ function dgCalc(){
     grp.appendChild(det);c.appendChild(grp);
   }
   var extra=[];
-  if(s.onAfter)extra.push("<strong>Year-of-death RMD:</strong> the participant's own RMD for "+s.dy+", to the extent not taken before death, must be distributed to the beneficiary. The final regulations automatically waive the excise tax if it is taken by the beneficiary's tax filing deadline for "+(s.dy+1)+".");
+  if(s.onAfter)extra.push("<strong>Year-of-death RMD:</strong> the participant's own RMD for "+s.dy+", to the extent not taken before death, must be distributed to the beneficiary. The final regulations automatically waive the excise tax if it is taken by the later of Dec 31, "+(s.dy+1)+" or the beneficiary's tax filing deadline (including extensions) for "+(s.dy+1)+".");
   extra.push("<strong>Beneficiary determination date:</strong> beneficiaries are fixed as of Sep 30, "+(s.dy+1)+". A qualified disclaimer made within 9 months of death, or a full cash-out of this beneficiary's share before that date, removes them from the calculation.");
   extra.push("<strong>Excise tax:</strong> a missed RMD carries a 25% excise tax under IRC 4974, reduced to 10% if corrected within the correction window. Report on Form 5329.");
   R.notes.forEach(function(n){extra.push(n)});
-  document.getElementById("dgRulesSummary").innerHTML=R.desc+"<hr style='border:none;border-top:1px solid #BDD7EE;margin:10px 0'>"+extra.map(function(e){return "<div style='margin-top:6px'>"+e+"</div>"}).join("");
+  document.getElementById("dgRulesSummary").innerHTML=R.desc+"<hr style='border:none;border-top:1px solid var(--accent-border);margin:10px 0'>"+extra.map(function(e){return "<div style='margin-top:6px'>"+e+"</div>"}).join("");
   document.getElementById("dgResultsSummary").textContent="Total required over "+years.length+" year(s): $"+fmt(gt)
     +"  |  Beneficiary: "+s.ben.name+" (segregated account)"
     +(R.deadlineYear?("  |  Full distribution deadline: Dec 31, "+R.deadlineYear):"");
@@ -1924,25 +2287,28 @@ function dgCalc(){
   return true;
 }
 function dgReset(){
+  showErr("dgErr","");
   document.getElementById("dgResults").classList.add("hidden");
   document.getElementById("dgBenName").value="";
-  document.getElementById("dgBenDob").value="";
+  document.getElementById("dgBenDob").value="";document.getElementById("dgBenDob").classList.remove("bad-date");
   document.getElementById("dgBenType").selectedIndex=0;
   document.getElementById("dgBenDis").checked=false;
   document.getElementById("dgBenCi").checked=false;
   document.getElementById("dgName").value="";
-  document.getElementById("dgDob").value="";
-  document.getElementById("dgDod").value="";
+  document.getElementById("dgDob").value="";document.getElementById("dgDob").classList.remove("bad-date");
+  document.getElementById("dgDod").value="";document.getElementById("dgDod").classList.remove("bad-date");
   document.getElementById("dgAcctType").selectedIndex=0;
   document.getElementById("dgStatus").selectedIndex=0;
   document.getElementById("dgRbdStatus").selectedIndex=0;
   document.getElementById("dgEdbTenYr").checked=false;
+  document.getElementById("dgRothAll").checked=true;
+  document.getElementById("dgSpouse327").checked=true;
   var yt=document.getElementById("dgYearRows");while(yt.firstChild)yt.removeChild(yt.firstChild);dgYrCnt=0;
   dgAddYear(new Date().getFullYear(),"");
   dgRefresh();window.scrollTo({top:0,behavior:"smooth"});
 }
 function dgGenReport(){
-  if(!window.dgGroupCache){alert("Calculate first.");return}
+  if(!window.dgGroupCache){showErr("dgErr","Calculate first before generating a report.");return}
   var s=window.dgS,c=classifyBen(s.ben,s);
   var meta='<p class="meta"><strong>Beneficiary:</strong> '+esc(s.ben.name)+' &nbsp;|&nbsp; <strong>Type:</strong> '+esc(document.getElementById("dgBenType").selectedOptions[0].text)+' &nbsp;|&nbsp; <strong>DOB:</strong> '+usd(s.ben.dob)+'</p>'
    +'<p class="meta"><strong>Classification:</strong> '+c.cls+' &mdash; '+esc(c.label)+'</p>'
@@ -1953,7 +2319,31 @@ function dgGenReport(){
   var body='<h2>Applicable Rules</h2><div class="rule">'+document.getElementById("dgRulesSummary").innerHTML+'</div>';
   body+='<h2>RMD Schedule</h2>'+document.getElementById("dgResultsContainer").innerHTML.replace(/class="yr-det collapsed"/g,'class="yr-det"');
   body+='<p class="meta"><strong>'+esc(document.getElementById("dgResultsSummary").textContent)+'</strong></p>';
-  openRpt(rptShell("RMD Calculator Report — Deceased Participant Beneficiary (Segregated Account)",meta,body,""));
+  openRpt(rptShell("RMD Calculator Report — Deceased Participant Beneficiary (Segregated Account)",meta,body,""),"dgErr");
+}
+
+/* ---------- theme (light / dark mode) ---------- */
+function applyTheme(t){
+  var dark=(t==="dark");
+  document.documentElement.setAttribute("data-theme",dark?"dark":"light");
+  var sun=document.getElementById("themeIconSun"),moon=document.getElementById("themeIconMoon"),lbl=document.getElementById("themeLabel"),mc=document.getElementById("metaThemeColor");
+  if(sun)sun.classList.toggle("hidden",!dark);
+  if(moon)moon.classList.toggle("hidden",dark);
+  if(lbl)lbl.textContent=dark?"Light":"Dark";
+  if(mc)mc.setAttribute("content",dark?"#131314":"#F8FAFD");
+}
+function toggleTheme(){
+  var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  applyTheme(next);
+  try{localStorage.setItem("rmd_theme",next)}catch(e){}
+}
+function initTheme(){
+  var saved=null;
+  try{saved=localStorage.getItem("rmd_theme")}catch(e){}
+  if(saved==="dark"||saved==="light"){applyTheme(saved);return}
+  var prefersDark=false;
+  try{prefersDark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches}catch(e){}
+  applyTheme(prefersDark?"dark":"light");
 }
 
 /* ---------- init ---------- */
@@ -1962,7 +2352,7 @@ function dgGenReport(){
   atAddYear(y,"","");dcAddYear(y,"");dcAddBen("","","","");
   document.getElementById("dgBenType").innerHTML=BEN_OPTS;
   dgAddYear(y,"");
-  atRefresh();dcRefresh();dgRefresh();initTabs();initEmbed();
+  atRefresh();dcRefresh();dgRefresh();initTabs();initEmbed();initTheme();
 })();
 </script>
 </body>

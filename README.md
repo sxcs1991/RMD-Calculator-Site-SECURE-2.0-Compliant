@@ -49,9 +49,9 @@ These explanations are most detailed on the deceased-participant tabs. Those cas
 
 - SECURE 2.0 §107 applicable ages and the Required Beginning Date
 - The still-working exception and the 5% owner test
-- No lifetime RMDs for Roth IRAs or, from 2024, designated Roth accounts (§325)
+- No lifetime RMDs for Roth IRAs or, from 2024, designated Roth accounts (§325), including the July 2024 final-regulation "entire interest" check for post-death designated Roth employer plans
 - Beneficiary classes: EDB, NEDB and NDB (including the "ghost" life expectancy rule)
-- Sole-spouse options: recalculation, delayed start, and the §327 election to be treated as the participant
+- Sole-spouse options: recalculation, delayed start, and the §327 election to be treated as the participant (for both pre-RBD and post-RBD deaths when RMDs begin in 2024+)
 - The year-of-death RMD
 - 2020 CARES Act waiver; 2021–2024 10-year-rule waivers; deaths before 2020 (pre-SECURE)
 - Aggregation rules, and the 25% / 10% excise tax under §4974
@@ -59,7 +59,7 @@ These explanations are most detailed on the deceased-participant tabs. Those cas
 ### Features
 
 - Add any number of RMD years on each tab
-- Currency inputs formatted with commas
+- Inline validation for dates, negative balances, and beneficiary percentage totals
 - Results for each year can be expanded or collapsed
 - Printable report (save as PDF from the browser's print dialog)
 - Works on phones and tablets
